@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/cardview"
+    >
+    <RelativeLayout
+        android:orientation="vertical" android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="80dp"
+        android:background="@drawable/list_selector"
+        >
+        <ImageView
+            android:id="@+id/ivlogo"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_gravity="center"
+            android:layout_centerVertical="true"
+            android:background="@drawable/round"
+            android:gravity="center"
+            android:contentDescription="@string/Cast" />
+        <TextView
+            android:layout_toRightOf="@+id/ivlogo"
+            android:layout_toEndOf="@+id/ivlogo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:layout_centerVertical="true"
+            android:textColor="@android:color/black"
+            android:id="@+id/tvText"
+            android:text="@string/app_name"
+            />
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

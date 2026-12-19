@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+    <!ENTITY source "Go Source">
+    ]>
+<resources>
+    <string name="changelog_0">错误得到纠正。</string>
+    <string name="changelog_1">该应用程序还添加了中文和土耳其语。</string>
+
+    <string name="licence_1">Icons8.com for the website icons used. </string>
+    <string name="licence_2">myapifilms.com was used for Imdb </string>
+    <string name="licence_3">TMDb api was used. </string>
+    <string name="licence_4">Retrofit,adapter-rxjava2,converter-gson 2.9.0  was used. </string>
+    <string name="licence_5">Glide 4.11.0 was used. </string>
+    <string name="licence_6">RectiveX RxJava 2.2.8 was used. </string>
+    <string name="licence_7">RectiveX RxJAndroid 2.1.1 was used. </string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardview"
+    android:layout_width="150dp"
+    android:layout_height="150dp"
+    app:cardCornerRadius="5dp"
+   >
+
+        <LinearLayout
+            android:padding="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvLongText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ABC"
+                android:background="@android:color/transparent"
+                android:textAlignment="center"
+                android:textSize="12sp"
+                android:layout_gravity="center_horizontal" />
+
+            <TextView
+            android:id="@+id/tvShortText"
+            android:layout_marginTop="10dp"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center"
+            android:background="@drawable/round"
+            android:gravity="center"
+            android:text="MG"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
+
+
+
+        </LinearLayout>
+
+
+    </androidx.cardview.widget.CardView>

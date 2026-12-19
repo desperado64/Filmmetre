@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:icon="@drawable/ic_baseline_search_black_24" android:title="@string/action_search">
+
+        <ListPreference
+            android:defaultValue="Tmdb"
+            android:entries="@array/searchWebsiteName"
+            android:entryValues="@array/searchWebsiteValue"
+            android:key="@string/key_search"
+            android:summary="@string/website_list_selected"
+            android:title="@string/website_list" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:icon="@drawable/ic_baseline_menu_black_24" android:title="@string/menu">
+        <ListPreference
+            android:defaultValue="nav_tmdb_now_playing"
+            android:entryValues="@array/HomePageValue"
+            android:key="@string/key_homepage"
+            android:title="@string/Homepage" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:icon="@drawable/ic_baseline_outlined_flag_black_24" android:title="@string/Languages">
+        <ListPreference
+            android:defaultValue="en-us"
+            android:key="@string/key_imdb"
+            android:title="@string/Imdb"
+            android:summary="@string/imdb_list_selected"/>
+
+        <ListPreference
+            android:defaultValue="en-US"
+            android:key="@string/key_tmdb"
+            android:title="@string/TheMovieDatabase"
+            android:summary="@string/tmdb_list_selected"/>
+
+<!--        <ListPreference-->
+<!--            android:defaultValue="en"-->
+<!--            android:entries="@array/appLanguageName"-->
+<!--            android:entryValues="@array/appLanguageValue"-->
+<!--            android:key="@string/key_applanguage"-->
+<!--            android:title="@string/app_language"-->
+<!--            android:summary="@string/tmdb_list_selected"/>-->
+    </PreferenceCategory>
+</PreferenceScreen>

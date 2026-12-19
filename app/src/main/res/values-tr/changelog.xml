@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+    <!ENTITY source "Go Source">
+    ]>
+<resources>
+    <string name="changelog_0">Hatalar düzeltildi.</string>
+    <string name="changelog_1">Uygulamaya Çince ve Türkçe dilleri de eklendi.</string>
+
+    <string name="licence_1">Icons8.com simgeleri kullanıldı. </string>
+    <string name="licence_2">myapifilms.com Imdb apisi kullanıldı. </string>
+    <string name="licence_3">TMDb api kullanıldı. </string>
+    <string name="licence_4">Retrofit,adapter-rxjava2,converter-gson 2.9.0  kütüphanesi kullanıldı. </string>
+    <string name="licence_5">Glide 4.11.0 kütüphanesi kullanıldı. </string>
+    <string name="licence_6">RectiveX RxJava 2.2.8 kütüphanesi kullanıldı. </string>
+    <string name="licence_7">RectiveX RxJAndroid 2.1.1 kütüphanesi kullanıldı. </string>
+</resources>

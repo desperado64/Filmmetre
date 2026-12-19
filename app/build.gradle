@@ -1,0 +1,118 @@
+plugins {
+    id 'com.android.application'
+}
+
+def secrets = new Properties()
+def secretsFile = rootProject.file('secrets.properties')
+if (secretsFile.exists()) {
+    secretsFile.withInputStream { secrets.load(it) }
+}
+def secret = { String name ->
+    secrets.getProperty(name) ?: System.getenv(name) ?: ''
+}
+
+android {
+    namespace 'mg.com.filmmetre'
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
+
+    defaultConfig {
+        applicationId "mg.com.filmmetre"
+        minSdkVersion 24
+        targetSdkVersion 37
+        versionCode 18
+        versionName "1.0.3"
+        multiDexEnabled true
+        vectorDrawables.useSupportLibrary = true
+
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "TMDB_API_KEY", "\"${secret('TMDB_API_KEY')}\""
+        buildConfigField "String", "IMDB_API_KEY", "\"${secret('IMDB_API_KEY')}\""
+        buildConfigField "String", "ADMOB_APP_ID", "\"${secret('ADMOB_APP_ID')}\""
+        buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"${secret('ADMOB_INTERSTITIAL_ID')}\""
+        buildConfigField "String", "ADMOB_BANNER_ID", "\"${secret('ADMOB_BANNER_ID')}\""
+        buildConfigField "String", "ADMOB_TEST_DEVICE_ID", "\"${secret('ADMOB_TEST_DEVICE_ID')}\""
+
+        manifestPlaceholders = [admobAppId: secret('ADMOB_APP_ID')]
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main {
+            res.srcDirs =
+                    [
+                            'src/main/res/layouts/imdb',
+                            'src/main/res/layouts/tmdb',
+                            'src/main/res/layouts/shared',
+                            'src/main/res/layouts',
+                            'src/main/res'
+                    ]
+        }
+    }
+
+}
+
+dependencies {
+
+
+    def multidex_version = '2.0.1'
+    def glideVersion = '4.11.0'
+    def retrofitVersion = '2.9.0'
+    def rxJavaVersion = '2.2.8'
+    def rxAndroidVersion = '2.1.1'
+
+
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.core:core-ktx:1.3.2'
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'com.google.android.material:material:1.3.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.3.4'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.3.4'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.3.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.3.0'
+    implementation 'androidx.preference:preference-ktx:1.1.1'
+    implementation "com.github.bumptech.glide:glide:$glideVersion"
+    implementation "com.squareup.retrofit2:retrofit:$retrofitVersion"
+    implementation "com.squareup.retrofit2:converter-gson:$retrofitVersion"
+    implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofitVersion"
+    implementation "io.reactivex.rxjava2:rxjava:$rxJavaVersion"
+    implementation "io.reactivex.rxjava2:rxandroid:$rxAndroidVersion"
+    implementation 'joda-time:joda-time:2.10.9'
+    implementation "androidx.multidex:multidex:$multidex_version"
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.4.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.4.1'
+    implementation 'com.google.android.gms:play-services-ads:19.8.0'
+    // Eski play-services-ads'in getirdigi WorkManager 2.1.0, Android 12+ PendingIntent kuraliyla cokuyor
+    implementation 'androidx.work:work-runtime:2.10.5'
+  //  implementation 'com.google.android.ads.consent:consent-library:1.0.8'
+    implementation 'com.google.android.ump:user-messaging-platform:1.0.0'
+   // implementation 'com.google.firebase:firebase-analytics-ktx:18.0.2'
+
+
+
+
+
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    testImplementation 'junit:junit:4.13.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+}

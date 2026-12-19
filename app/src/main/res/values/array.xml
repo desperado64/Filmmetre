@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string-array name="searchWebsiteName">
+        <item>@string/Imdb</item>
+        <item>@string/TheMovieDatabase</item>
+    </string-array>
+    <string-array name="searchWebsiteValue">
+        <item>@string/Imdb</item>
+        <item>@string/Tmdb</item>
+    </string-array>
+
+    <string-array name="HomePageName">
+        <item>@string/ThisWeek</item>
+        <item>@string/NowPlaying</item>
+        <item>@string/ComingSoon</item>
+        <item>@string/Top</item>
+        <item>@string/Bottom</item>
+        <item>@string/NowPlaying</item>
+        <item>@string/UpComing</item>
+        <item>@string/Popular</item>
+        <item>@string/TopRating</item>
+    </string-array>
+
+    <string-array name="HomePageValue">
+        <item>nav_imdb_this_week</item>
+        <item>nav_imdb_now_playing</item>
+        <item>nav_imdb_coming_soon</item>
+        <item>nav_imdb_top</item>
+        <item>nav_imdb_bottom</item>
+        <item>nav_tmdb_now_playing</item>
+        <item>nav_tmdb_up_coming</item>
+        <item>nav_tmdb_popular</item>
+        <item>nav_tmdb_top_rating</item>
+    </string-array>
+
+    <string-array name="appLanguageName">
+        <item>@string/english</item>
+        <item>@string/chinese</item>
+        <item>@string/turkish</item>
+    </string-array>
+    <string-array name="appLanguageValue">
+        <item>en</item>
+        <item>zh</item>
+        <item>tr</item>
+    </string-array>
+
+
+</resources>

@@ -1,0 +1,84 @@
+package mg.com.filmmetre.ui.imdb.Activity
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.MenuItem
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import mg.com.filmmetre.R
+import mg.com.filmmetre.ui.imdb.Activity.details.ImdbDetailsFragment
+import mg.com.filmmetre.ui.mutual.Activity.RatingActivity
+import mg.com.filmmetre.util.firebase.AdmobClass
+import mg.com.filmmetre.util.functions.ConstVariable
+import mg.com.filmmetre.util.functions.SharedMethods
+
+open class ImdbDetailsLeftActivity : AppCompatActivity() {
+
+    @SuppressLint("RestrictedApi")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.imdb_details_activity)
+//        MutualMethods.statusBatColor(this,window)
+
+        AdmobClass().newInterstitialAd(this)
+
+        if (savedInstanceState == null) {
+
+            val id = intent.extras?.getString(ConstVariable.ID) ?: "0"
+
+            val fab: FloatingActionButton = findViewById(R.id.fab)
+            fab.setOnClickListener { view ->
+                val bundle = Bundle()
+                bundle.putString(ConstVariable.ID,id)
+                bundle.putString(ConstVariable.TYPE,getString(R.string.Imdb))
+                val intent = Intent(this, RatingActivity::class.java)
+                intent.putExtras(bundle)
+                startActivity(intent)
+
+                SharedMethods.showInterstitialAd(this)
+            }
+
+            supportActionBar?.setHomeButtonEnabled(true)
+            supportActionBar?.setDisplayHomeAsUpEnabled(true)
+            supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
+
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.container, ImdbDetailsFragment.newInstance(id))
+                .commitNow()
+        }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+
+        when(item.itemId)
+        {
+            android.R.id.home ->
+            {
+                onBackPressed()
+                return true;
+            }
+        }
+
+        return super.onOptionsItemSelected(item)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // mFirebaseAnalytics?.let { FirebaseAnalyticsClass().logEvent(it,"MainActivity","Activity","Start") }
+        AdmobClass().newInterstitialAd(this)
+//        SharedMethods.setLocale(this, SharedPreferences().getAppLanguage(this))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        AdmobClass().newInterstitialAd(this)
+//        SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // mFirebaseAnalytics?.let { FirebaseAnalyticsClass().logEvent(it,"MainActivity","Activity","Stop") }
+
+    }
+}
