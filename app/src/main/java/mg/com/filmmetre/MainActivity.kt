@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
@@ -14,14 +15,13 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
-import mg.com.filmmetre.ui.imdb.Activity.poster.ImdbPosterFragment
-import mg.com.filmmetre.ui.imdb.ImdbSearchFragment.ImdbSearchFragment
-import mg.com.filmmetre.ui.mutual.Activity.AboutActivity
-import mg.com.filmmetre.ui.prefences.SettingsActivity
-import mg.com.filmmetre.ui.tmdb.Activity.poster.TmdbPosterFragment
-import mg.com.filmmetre.ui.tmdb.TmdbSearchFragment.TmdbSearchFragment
-import mg.com.filmmetre.util.firebase.AdmobClass
-import mg.com.filmmetre.util.firebase.EUMessagesConsent
+import mg.com.filmmetre.presentation.imdb.Activity.poster.ImdbPosterFragment
+import mg.com.filmmetre.presentation.mutual.Activity.AboutActivity
+import mg.com.filmmetre.presentation.prefences.SettingsActivity
+import mg.com.filmmetre.presentation.tmdb.Activity.poster.TmdbPosterFragment
+import mg.com.filmmetre.presentation.tmdb.TmdbSearchFragment.TmdbSearchFragment
+// Ads disabled: import mg.com.filmmetre.util.firebase.AdmobClass
+// Ads disabled: import mg.com.filmmetre.util.firebase.EUMessagesConsent
 import mg.com.filmmetre.util.functions.SharedMethods
 import mg.com.filmmetre.util.functions.SharedPreferences
 import mg.com.filmmetre.util.functions.SpecialFragmentMethods
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
 
 
         getHomePage()
-        EUMessagesConsent().create(this,this@MainActivity)
+        // Ads disabled: EUMessagesConsent().create(this,this@MainActivity)
         //mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
 
     }
@@ -131,21 +131,8 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                     ImdbPosterFragment.newInstance(2)
                 )
             }
-            R.id.nav_imdb_top -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.Top)
-                SpecialFragmentMethods.replaceFragment(
-                    supportFragmentManager,
-                    R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(3)
-                )
-            }
-            R.id.nav_imdb_bottom -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.Bottom)
-                SpecialFragmentMethods.replaceFragment(
-                    supportFragmentManager,
-                    R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(4)
-                )
+            R.id.nav_imdb_top, R.id.nav_imdb_bottom -> {
+                showImdbUnavailableMessage()
             }
             R.id.nav_tmdb_now_playing -> {
                 supportActionBar?.title = "Tmdb " + getString(R.string.NowPlaying)
@@ -183,14 +170,14 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                 val intent = Intent(this, SettingsActivity::class.java)
                 startActivity(intent)
 
-                SharedMethods.showInterstitialAd(this)
+                // Ads disabled: SharedMethods.showInterstitialAd(this)
             }
             R.id.action_about -> {
 
                 val intent = Intent(this, AboutActivity::class.java)
                 startActivity(intent)
 
-                SharedMethods.showInterstitialAd(this)
+                // Ads disabled: SharedMethods.showInterstitialAd(this)
             }
 
         }
@@ -226,13 +213,7 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                 val sharedPrefences = SharedPreferences().getSearchWbsite(this@MainActivity)
 
                 if (sharedPrefences.equals("Imdb")) {
-                    supportActionBar?.title =
-                        getString(R.string.Imdb) + " " + getString(R.string.action_search)
-                    SpecialFragmentMethods.replaceFragment(
-                        supportFragmentManager, R.id.mainfragment, ImdbSearchFragment.newInstance(
-                            text
-                        )
-                    )
+                    showImdbUnavailableMessage()
                 } else {
                     supportActionBar?.title =
                         getString(R.string.Tmdb) + " " + getString(R.string.action_search)
@@ -258,16 +239,20 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
 
     }
 
+    private fun showImdbUnavailableMessage() {
+        Toast.makeText(this, R.string.imdb_unavailable_message, Toast.LENGTH_LONG).show()
+    }
+
     override fun onStart() {
         super.onStart()
        // mFirebaseAnalytics?.let { FirebaseAnalyticsClass().logEvent(it,"MainActivity","Activity","Start") }
-        AdmobClass().newInterstitialAd(this)
+        // Ads disabled: AdmobClass().newInterstitialAd(this)
       //  SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
     }
 
     override fun onResume() {
         super.onResume()
-        AdmobClass().newInterstitialAd(this)
+        // Ads disabled: AdmobClass().newInterstitialAd(this)
       //  SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
     }
 

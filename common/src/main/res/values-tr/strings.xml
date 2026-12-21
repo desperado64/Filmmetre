@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Film metre</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">@string/app_name</string>
+    <string name="nav_header_subtitle">v1.0.3</string>
+    <string name="nav_header_desc">Navigation header</string>
+
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_search">Arama</string>
+    <string name="action_about">Hakkında</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Sonraki</string>
+    <string name="previous">Önceki</string>
+
+    <string name="hello_first_fragment">Hello first fragment</string>
+    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+    <string name="tab_text_1">Tab 1</string>
+    <string name="tab_text_2">Tab 2</string>
+    <string name="title_activity_tmdb_catalog">Tmdb Film Kataloğu</string>
+    <string name="title_activity_tmdb_details">Tmdb Film Detayları</string>
+    <string name="title_activity_tmdb_person_details">Tmdb Kişi Bilgileri</string>
+    <string name="title_activity_imdb_catalog">Imdb Film Kataloğu</string>
+    <string name="title_activity_imdb_details">Imdb Film Detayları</string>
+    <string name="title_activity_imdb_person_details">Imdb Kişi Bilgileri</string>
+    <string name="title_activity_ratings">@string/Ratings</string>
+    <string name="title_activity_main">@string/app_name</string>
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails</string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
+    <string name="title_activity_settings">@string/action_settings</string>
+
+    <string name="Imdb">Imdb</string>
+    <string name="Tmdb">Tmdb</string>
+    <string name="TheMovieDatabase">The Movie Database</string>
+    <string name="menu">Menü</string>
+    <string name="licence_information">Lisans Bilgileri</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="changelog">Değişiklikler</string>
+
+    <string name="english">İngilizce</string>
+    <string name="chinese">Çince</string>
+    <string name="turkish">Türkçe</string>
+
+    <string name="imdb_unavailable_message">Bu IMDb bölümü, MyApiFilms bu veriyi artık sağlamadığı için geçici olarak kullanılamıyor.</string>
+</resources>

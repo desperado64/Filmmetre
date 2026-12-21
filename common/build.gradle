@@ -1,0 +1,48 @@
+plugins {
+    alias libs.plugins.android.library
+    alias libs.plugins.kotlin.android
+}
+
+android {
+    namespace 'mg.com.filmmetre.common'
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
+
+    defaultConfig {
+        minSdkVersion 24
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+}
+
+dependencies {
+    api libs.legacy.support.v4
+    api libs.core.ktx
+    api libs.appcompat
+    api libs.material
+    api libs.constraintlayout
+    api libs.navigation.fragment.ktx
+    api libs.navigation.ui.ktx
+    api libs.lifecycle.livedata.ktx
+    api libs.lifecycle.viewmodel.ktx
+    api libs.preference.ktx
+    api libs.glide
+    api libs.joda.time
+    api libs.multidex
+    api libs.kotlinx.coroutines.core
+    api libs.kotlinx.coroutines.android
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    testImplementation libs.junit
+}

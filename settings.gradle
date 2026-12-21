@@ -1,2 +1,14 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
 include ':app'
+include ':common'
+include ':imdb'
+include ':tmdb'
+include ':ads'
 rootProject.name = "Filmmetre"

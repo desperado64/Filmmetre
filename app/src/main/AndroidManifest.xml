@@ -17,14 +17,6 @@
         tools:ignore="AllowBackup">
 
 
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${admobAppId}"/>
-
-        <meta-data
-            android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
-            android:value="true"/>
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -40,7 +32,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.tmdb.Activity.TmdbDetailsLeftActivity"
+            android:name=".presentation.tmdb.Activity.TmdbDetailsLeftActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_tmdb_details"
@@ -53,7 +45,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.tmdb.Activity.TmdbDetailsRightActivity"
+            android:name=".presentation.tmdb.Activity.TmdbDetailsRightActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_tmdb_details"
@@ -66,7 +58,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.imdb.Activity.ImdbDetailsLeftActivity"
+            android:name=".presentation.imdb.Activity.ImdbDetailsLeftActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_imdb_details"
@@ -79,7 +71,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.imdb.Activity.ImdbDeteilsRightActivity"
+            android:name=".presentation.imdb.Activity.ImdbDeteilsRightActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_imdb_details"
@@ -92,7 +84,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.imdb.Activity.ImdbPosterActivity"
+            android:name=".presentation.imdb.Activity.ImdbPosterActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_imdb_catalog"
@@ -105,7 +97,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.tmdb.Activity.TmdbPosterActivity"
+            android:name=".presentation.tmdb.Activity.TmdbPosterActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_imdb_catalog"
@@ -118,7 +110,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.imdb.Activity.ImdbPersonActivity"
+            android:name=".presentation.imdb.Activity.ImdbPersonActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_imdb_person_details"
@@ -131,7 +123,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.tmdb.Activity.TmdbPersonActivity"
+            android:name=".presentation.tmdb.Activity.TmdbPersonActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_tmdb_person_details"
@@ -144,7 +136,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.prefences.SettingsActivity"
+            android:name=".presentation.prefences.SettingsActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_settings"
@@ -157,7 +149,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.mutual.Activity.RatingActivity"
+            android:name=".presentation.mutual.Activity.RatingActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_ratings"
@@ -171,7 +163,7 @@
         </activity>
         <activity
             android:exported="false"
-            android:name=".ui.mutual.Activity.AboutActivity"
+            android:name=".presentation.mutual.Activity.AboutActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
             android:label="@string/action_about"
             android:launchMode="singleTop"
