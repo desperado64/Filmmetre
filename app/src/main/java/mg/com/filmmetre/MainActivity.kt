@@ -15,8 +15,8 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
-import mg.com.filmmetre.presentation.imdb.Activity.poster.ImdbPosterFragment
-import mg.com.filmmetre.presentation.imdb.ImdbSearchFragment.ImdbSearchFragment
+import mg.com.filmmetre.presentation.trakt.Activity.poster.TraktPosterFragment
+import mg.com.filmmetre.presentation.trakt.TraktSearchFragment.TraktSearchFragment
 import mg.com.filmmetre.presentation.mutual.Activity.AboutActivity
 import mg.com.filmmetre.presentation.prefences.SettingsActivity
 import mg.com.filmmetre.presentation.tmdb.Activity.poster.TmdbPosterFragment
@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
         super.onCreate(savedInstanceState)
 //        SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
         setContentView(R.layout.activity_main)
+        SharedPreferences().migrateLegacy(this)
         EdgeToEdge.setupWindow(this)
         EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
         EdgeToEdge.applyContentInsets(findViewById(R.id.mainfragment))
@@ -124,44 +125,44 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
             R.id.nav_homepage -> {
                 getHomePage()
             }
-            R.id.nav_imdb_this_week -> {
-                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbTrending)
+            R.id.nav_trakt_this_week -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktTrending)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(0)
+                    TraktPosterFragment.newInstance(0)
                 )
             }
-            R.id.nav_imdb_now_playing -> {
-                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbBoxOffice)
+            R.id.nav_trakt_now_playing -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktBoxOffice)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(1)
+                    TraktPosterFragment.newInstance(1)
                 )
             }
-            R.id.nav_imdb_coming_soon -> {
-                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbAnticipated)
+            R.id.nav_trakt_coming_soon -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktAnticipated)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(2)
+                    TraktPosterFragment.newInstance(2)
                 )
             }
-            R.id.nav_imdb_top -> {
+            R.id.nav_trakt_top -> {
                 supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.Popular)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(3)
+                    TraktPosterFragment.newInstance(3)
                 )
             }
-            R.id.nav_imdb_bottom -> {
-                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbMostWatched)
+            R.id.nav_trakt_bottom -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktMostWatched)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(4)
+                    TraktPosterFragment.newInstance(4)
                 )
             }
             R.id.nav_tmdb_now_playing -> {
@@ -246,7 +247,7 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                     supportActionBar?.title =
                         getString(R.string.Trakt) + " " + getString(R.string.action_search)
                     SpecialFragmentMethods.replaceFragment(
-                        supportFragmentManager, R.id.mainfragment, ImdbSearchFragment.newInstance(
+                        supportFragmentManager, R.id.mainfragment, TraktSearchFragment.newInstance(
                             text
                         )
                     )

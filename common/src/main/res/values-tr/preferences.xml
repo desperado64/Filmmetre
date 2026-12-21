@@ -7,16 +7,16 @@
     <string name="key_homepage">key_homepage</string>
     <string name="homepage_list_selected">Seçilen Anasayfa:</string>
 
-    <string name="key_imdb">key_imdb</string>
-    <string name="imdb_list_selected">Seçilen Dil:</string>
+    <string name="key_trakt">key_trakt</string>
+    <string name="trakt_list_selected">Seçilen Dil:</string>
     <string name="trakt_detail_language_title">Trakt (Film Detayı)</string>
     <string name="trakt_detail_language_selected">Seçilen Film Detayı Dili:</string>
 
     <string name="key_tmdb">key_tmdb</string>
-    <string name="tmdb_list_selected">@string/imdb_list_selected</string>
+    <string name="tmdb_list_selected">@string/trakt_list_selected</string>
 
     <string name="key_applanguage">key_applanguage</string>
     <string name="app_language">Uygulama Dili</string>
-    <string name="applanguage_list_selected">@string/imdb_list_selected</string>
+    <string name="applanguage_list_selected">@string/trakt_list_selected</string>
 
 </resources>

@@ -7,14 +7,16 @@
     <string name="key_homepage">key_homepage</string>
     <string name="homepage_list_selected">所选首页：</string>
 
-    <string name="key_imdb">key_imdb</string>
-    <string name="imdb_list_selected">所选语言：</string>
+    <string name="key_trakt">key_trakt</string>
+    <string name="trakt_list_selected">所选语言：</string>
 
+    <string name="trakt_detail_language_title">Trakt（电影详情）</string>
+    <string name="trakt_detail_language_selected">所选电影详情语言：</string>
     <string name="key_tmdb">key_tmdb</string>
-    <string name="tmdb_list_selected">@string/imdb_list_selected</string>
+    <string name="tmdb_list_selected">@string/trakt_list_selected</string>
 
     <string name="key_applanguage">key_applanguage</string>
     <string name="app_language">应用程式语言</string>
-    <string name="applanguage_list_selected">@string/imdb_list_selected</string>
+    <string name="applanguage_list_selected">@string/trakt_list_selected</string>
 
 </resources>

@@ -12,7 +12,7 @@ class ConstVariable {
         const val TITLE = "TITLE"
         const val PREF_SEARCH_WEBSITE = "PREF_SEARCH_WEBSITE"
         const val PREF_HOMEPAGE = "PREF_HOMEPAGE"
-        const val PREF_IMDB_LANGUAGE = "PREF_IMDB_LANGUAGE"
+        const val PREF_TRAKT_LANGUAGE = "PREF_TRAKT_LANGUAGE"
         const val PREF_TMDB_LANGUAGE = "PREF_TMDB_LANGUAGE"
         const val PREF_APP_LANGUAGE = "PREF_APP_LANGUAGE"
 

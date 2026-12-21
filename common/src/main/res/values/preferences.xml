@@ -7,16 +7,16 @@
     <string name="key_homepage">key_homepage</string>
     <string name="homepage_list_selected">Selected Homepage:</string>
 
-    <string name="key_imdb">key_imdb</string>
-    <string name="imdb_list_selected">Selected Language:</string>
+    <string name="key_trakt">key_trakt</string>
+    <string name="trakt_list_selected">Selected Language:</string>
     <string name="trakt_detail_language_title">Trakt (Movie Details)</string>
     <string name="trakt_detail_language_selected">Selected Movie Detail Language:</string>
 
     <string name="key_tmdb">key_tmdb</string>
-    <string name="tmdb_list_selected">@string/imdb_list_selected</string>
+    <string name="tmdb_list_selected">@string/trakt_list_selected</string>
 
     <string name="key_applanguage">key_applanguage</string>
     <string name="app_language">App Language</string>
-    <string name="applanguage_list_selected">@string/imdb_list_selected</string>
+    <string name="applanguage_list_selected">@string/trakt_list_selected</string>
 
 </resources>

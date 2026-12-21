@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ThisWeek">本周</string>
+    <string name="TraktTrending">热门</string>
+    <string name="TraktBoxOffice">票房</string>
+    <string name="TraktAnticipated">预期</string>
+    <string name="TraktMostWatched">观看次数最多</string>
+    <string name="Trakt">Trakt</string>
     <string name="LastWeek">上个星期</string>
     <string name="NextWeek">下个 星期</string>
     <string name="TwoWeekLater">两个星期后</string>

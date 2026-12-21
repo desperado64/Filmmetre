@@ -14,6 +14,7 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_layout)
+        mg.com.filmmetre.util.functions.SharedPreferences().migrateLegacy(this)
         setSupportActionBar(findViewById(R.id.toolbar))
         EdgeToEdge.setupWindow(this)
         EdgeToEdge.applyTopInset(findViewById(R.id.appbar))

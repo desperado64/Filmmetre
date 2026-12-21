@@ -58,10 +58,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.imdb.Activity.ImdbDetailsLeftActivity"
+            android:name=".presentation.trakt.Activity.TraktDetailsLeftActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
-            android:label="@string/title_activity_imdb_details"
+            android:label="@string/title_activity_trakt_details"
             android:launchMode="singleTop"
             android:screenOrientation="fullUser">
             <intent-filter>
@@ -71,10 +71,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.imdb.Activity.ImdbDeteilsRightActivity"
+            android:name=".presentation.trakt.Activity.TraktDetailsRightActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
-            android:label="@string/title_activity_imdb_details"
+            android:label="@string/title_activity_trakt_details"
             android:launchMode="singleTop"
             android:screenOrientation="fullUser">
             <intent-filter>
@@ -84,10 +84,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.imdb.Activity.ImdbPosterActivity"
+            android:name=".presentation.trakt.Activity.TraktPosterActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
-            android:label="@string/title_activity_imdb_catalog"
+            android:label="@string/title_activity_trakt_catalog"
             android:launchMode="singleTop"
             android:screenOrientation="fullUser">
             <intent-filter>
@@ -100,7 +100,7 @@
             android:name=".presentation.tmdb.Activity.TmdbPosterActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
-            android:label="@string/title_activity_imdb_catalog"
+            android:label="@string/title_activity_trakt_catalog"
             android:launchMode="singleTop"
             android:screenOrientation="fullUser">
             <intent-filter>
@@ -110,10 +110,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.imdb.Activity.ImdbPersonActivity"
+            android:name=".presentation.trakt.Activity.TraktPersonActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboard|keyboardHidden"
-            android:label="@string/title_activity_imdb_person_details"
+            android:label="@string/title_activity_trakt_person_details"
             android:launchMode="singleTop"
             android:screenOrientation="fullUser">
             <intent-filter>

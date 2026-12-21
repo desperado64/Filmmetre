@@ -26,9 +26,9 @@
     <string name="title_activity_tmdb_catalog">Tmdb Movie Catalog</string>
     <string name="title_activity_tmdb_details">Tmdb Movie Details</string>
     <string name="title_activity_tmdb_person_details">Tmdb Person Informations</string>
-    <string name="title_activity_imdb_catalog">Trakt Movie Catalog</string>
-    <string name="title_activity_imdb_details">Trakt Movie Details</string>
-    <string name="title_activity_imdb_person_details">Trakt Person Informations</string>
+    <string name="title_activity_trakt_catalog">Trakt Movie Catalog</string>
+    <string name="title_activity_trakt_details">Trakt Movie Details</string>
+    <string name="title_activity_trakt_person_details">Trakt Person Informations</string>
     <string name="title_activity_ratings">@string/Ratings</string>
     <string name="title_activity_main">@string/app_name</string>
     <!-- Preference Titles -->
@@ -46,7 +46,6 @@
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
     <string name="title_activity_settings">@string/action_settings</string>
 
-    <string name="Imdb">Imdb</string>
     <string name="Tmdb">Tmdb</string>
     <string name="TheMovieDatabase">The Movie Database</string>
     <string name="menu">Menu</string>

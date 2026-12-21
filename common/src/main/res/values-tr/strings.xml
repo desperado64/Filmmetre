@@ -9,7 +9,7 @@
 
     <string name="action_settings">Ayarlar</string>
     <string name="action_search">Arama</string>
-    <string name="action_about">Hakkında</string>
+    <string name="action_about">HakkÄ±nda</string>
 
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Gallery</string>
@@ -18,18 +18,18 @@
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
     <string name="next">Sonraki</string>
-    <string name="previous">Önceki</string>
+    <string name="previous">Ã–nceki</string>
 
     <string name="hello_first_fragment">Hello first fragment</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
     <string name="tab_text_1">Tab 1</string>
     <string name="tab_text_2">Tab 2</string>
-    <string name="title_activity_tmdb_catalog">Tmdb Film Kataloğu</string>
-    <string name="title_activity_tmdb_details">Tmdb Film Detayları</string>
-    <string name="title_activity_tmdb_person_details">Tmdb Kişi Bilgileri</string>
-    <string name="title_activity_imdb_catalog">Trakt Film Kataloğu</string>
-    <string name="title_activity_imdb_details">Trakt Film Detayları</string>
-    <string name="title_activity_imdb_person_details">Trakt Kişi Bilgileri</string>
+    <string name="title_activity_tmdb_catalog">Tmdb Film KataloÄŸu</string>
+    <string name="title_activity_tmdb_details">Tmdb Film DetaylarÄ±</string>
+    <string name="title_activity_tmdb_person_details">Tmdb KiÅŸi Bilgileri</string>
+    <string name="title_activity_trakt_catalog">Trakt Film KataloÄŸu</string>
+    <string name="title_activity_trakt_details">Trakt Film DetaylarÄ±</string>
+    <string name="title_activity_trakt_person_details">Trakt KiÅŸi Bilgileri</string>
     <string name="title_activity_ratings">@string/Ratings</string>
     <string name="title_activity_main">@string/app_name</string>
     <!-- Preference Titles -->
@@ -47,16 +47,15 @@
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
     <string name="title_activity_settings">@string/action_settings</string>
 
-    <string name="Imdb">Imdb</string>
     <string name="Tmdb">Tmdb</string>
     <string name="TheMovieDatabase">The Movie Database</string>
-    <string name="menu">Menü</string>
+    <string name="menu">MenÃ¼</string>
     <string name="licence_information">Lisans Bilgileri</string>
-    <string name="privacy_policy">Gizlilik Politikası</string>
-    <string name="changelog">Değişiklikler</string>
+    <string name="privacy_policy">Gizlilik PolitikasÄ±</string>
+    <string name="changelog">DeÄŸiÅŸiklikler</string>
 
-    <string name="english">İngilizce</string>
-    <string name="chinese">Çince</string>
-    <string name="turkish">Türkçe</string>
+    <string name="english">Ä°ngilizce</string>
+    <string name="chinese">Ã‡ince</string>
+    <string name="turkish">TÃ¼rkÃ§e</string>
 
 </resources>

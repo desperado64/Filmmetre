@@ -31,15 +31,15 @@ Proje feature modüllerine ayrılmıştır:
 - `:app` — application shell, MainActivity, drawer/navigation, Settings/About/Rating, app DI ve manifest
 - `:common` — ortak modeller, adapter'lar, ortak layout/string/drawable/dimens, glide/joda/util
 - `:ads` — opsiyonel AdMob/consent altyapısı; şu an `:app` tarafından bağlanmıyor, APK'ya girmiyor
-- `:imdb` — Trakt API tabanlı IMDb bölümü (liste, arama, film/kişi detayları), IMDb layout/raw/xml kaynakları ve IMDb ServiceLocator
+- `:trakt` — Trakt API tabanlı Trakt bölümü (liste, arama, film/kişi detayları), Trakt layout/raw/xml kaynakları ve Trakt ServiceLocator
 - `:tmdb` — TMDb data/domain/presentation katmanları, TMDb layout kaynakları ve TMDb ServiceLocator
 
-Bağımlılık yönü: `:app -> :imdb, :tmdb, :common`; `:imdb -> :common`; `:tmdb -> :common`.
+Bağımlılık yönü: `:app -> :trakt, :tmdb, :common`; `:trakt -> :common`; `:tmdb -> :common`.
 
-IMDb ve TMDb akışları katmanlı mimariyle (data / domain / presentation) çalışır:
+Trakt ve TMDb akışları katmanlı mimariyle (data / domain / presentation) çalışır:
 
-- `domain/model`: IMDb ve TMDb film, oyuncu, kişi, filmografi, yorum ve görsel yardımcı modelleri
-- `domain/repository`: `ImdbRepository` ve `TmdbRepository` soyutlamaları
+- `domain/model`: Trakt ve TMDb film, oyuncu, kişi, filmografi, yorum ve görsel yardımcı modelleri
+- `domain/repository`: `TraktRepository` ve `TmdbRepository` soyutlamaları
 - `domain/usecase`: film/detay/kişi/liste/arama getiren kullanım senaryoları
 - `data/remote`: MyApiFilms ve TMDb DTO'ları, Retrofit servisleri ve istek üreticileri
 - `data/mapper`: API DTO'larından domain modellerine dönüşüm
@@ -47,7 +47,7 @@ IMDb ve TMDb akışları katmanlı mimariyle (data / domain / presentation) çal
 - `di`: basit manuel `ServiceLocator`
 - `presentation`: Activity/Fragment/ViewModel katmanı (ViewModel'ler yalnızca use case çağırır)
 
-Eski RxJava tabanlı ağ çağrıları kaldırılmış; hem IMDb hem TMDb akışları coroutines kullanır.
+Eski RxJava tabanlı ağ çağrıları kaldırılmış; hem Trakt hem TMDb akışları coroutines kullanır.
 
 Trakt bölümünün veri kaynağı Trakt API'sidir. Trakt listeleri (Trending, Box Office, Anticipated, Popular, Most Watched), arama, film detayı, oyuncu/ekip ve benzer filmler Trakt üzerinden gelir; puanlar Trakt puanıdır. `TRAKT_CLIENT_ID`, `secrets.properties` içine eklenmelidir. Trakt dil ayarı yalnızca film detayındaki başlık ve özeti çevirir; liste ve arama sonuçları Trakt'ın varsayılan dilinde kalır.
 
@@ -56,12 +56,12 @@ Trakt atfı: “Filmmetre uses Trakt but is not endorsed or certified by Trakt.�
 ## Reklamlar
 
 Uygulama şu an reklamsız yayınlanır. AdMob, consent (UMP) ve ilgili bağımlılıklar `:ads` modülünde tutulur;
-`:app`, `:common`, `:imdb` ve `:tmdb` bu modüle bağımlı değildir, dolayısıyla reklam SDK'sı APK'ya girmez.
+`:app`, `:common`, `:trakt` ve `:tmdb` bu modüle bağımlı değildir, dolayısıyla reklam SDK'sı APK'ya girmez.
 Reklam çağrı yerleri `// Ads disabled` notuyla yorumlanmıştır.
 
 Reklamları tekrar açmak için:
 
-1. `:app`, `:imdb`, `:tmdb` modüllerinin `build.gradle` dosyalarına `implementation project(':ads')` ekleyin
+1. `:app`, `:trakt`, `:tmdb` modüllerinin `build.gradle` dosyalarına `implementation project(':ads')` ekleyin
    (banner `RatingFragment` için `:app` yeterlidir; interstitial çağrısı olan feature modülleri için ilgili modül).
 2. `secrets.properties` içine `ADMOB_*` değerlerini ekleyin.
 3. `// Ads disabled` ile yorumlanmış import ve çağrıları geri açın.

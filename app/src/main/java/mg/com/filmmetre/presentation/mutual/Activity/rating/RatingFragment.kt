@@ -68,9 +68,9 @@ class RatingFragment : Fragment() {
 
         val ratingInfo = binding.include.ratingInfo
 
-        ratingInfo.lblImdbRating.text = getString(R.string.Trakt) + " " + getString(R.string.Rating)
-        ratingInfo.lblImdbRated.text = getString(R.string.Trakt) + " " + getString(R.string.Rated)
-        ratingInfo.lblImdbVotes.text = getString(R.string.Trakt) + " " + getString(R.string.Votes)
+        ratingInfo.lblTraktRating.text = getString(R.string.Trakt) + " " + getString(R.string.Rating)
+        ratingInfo.lblTraktRated.text = getString(R.string.Trakt) + " " + getString(R.string.Rated)
+        ratingInfo.lblTraktVotes.text = getString(R.string.Trakt) + " " + getString(R.string.Votes)
 
         ratingInfo.lblTmdbPopularity.text = getString(R.string.Tmdb) + " " + getString(R.string.Popularity)
         ratingInfo.lblTmdbVoteAverage.text = getString(R.string.Tmdb) + " " + getString(R.string.Rating)
@@ -102,10 +102,10 @@ class RatingFragment : Fragment() {
 
         when(type)
         {
-            getString(R.string.Trakt), getString(R.string.Imdb) -> {
-                viewModel.parseImdbDetails(
+            getString(R.string.Trakt), "Imdb" -> {
+                viewModel.parseTraktDetails(
                     id,
-                    SharedPreferences().getImdbLanguage(requireContext())
+                    SharedPreferences().getTraktLanguage(requireContext())
                 )
             }
             getString(R.string.Tmdb) -> {
@@ -164,7 +164,7 @@ class RatingFragment : Fragment() {
         val type:String = arguments?.getString(ConstVariable.TYPE) ?: ""
         when(type)
         {
-            getString(R.string.Trakt), getString(R.string.Imdb) -> LoadToalboxOnImdb()
+            getString(R.string.Trakt), "Imdb" -> LoadToalboxOnTrakt()
             getString(R.string.Tmdb) -> LoadToalboxOnTmdb()
         }
 
@@ -197,39 +197,39 @@ class RatingFragment : Fragment() {
                 val imdbId = details.imdbId
                 if (!imdbId.isNullOrBlank() && requestedImdbId != imdbId) {
                     requestedImdbId = imdbId
-                    viewModel.parseImdbDetails(
+                    viewModel.parseTraktDetails(
                         imdbId,
-                        SharedPreferences().getImdbLanguage(requireContext()),
+                        SharedPreferences().getTraktLanguage(requireContext()),
                         secondary = true
                     )
                 }
             }
 
-            it.imdbDetails?.let { details ->
-                ratingInfo.tvImdbRated.text = details.rated ?: ""
-                ratingInfo.tvImdbRating.text = details.formattedRating
-                ratingInfo.tvImdbVotes.text = details.formattedVotes
+            it.traktDetails?.let { details ->
+                ratingInfo.tvTraktRated.text = details.rated ?: ""
+                ratingInfo.tvTraktRating.text = details.formattedRating
+                ratingInfo.tvTraktVotes.text = details.formattedVotes
             }
         }
 
 
     }
 
-    private fun LoadToalboxOnImdb() {
+    private fun LoadToalboxOnTrakt() {
         val movieDetailTitle2 = binding.include.movieDetailTitle2
         val ratingInfo = binding.include.ratingInfo
 
         val ratingResult = viewModel.liveData.value
         val numberFormat = NumberFormat.getNumberInstance(Locale.US)
         ratingResult?.let {
-            it.imdbDetails?.let { details ->
+            it.traktDetails?.let { details ->
                 movieDetailTitle2.tvTitle.text = details.title
                 movieDetailTitle2.tvUpPosterDesc.text = details.formattedYear
                 movieDetailTitle2.tvDownPosterDesc.text = details.formattedRuntime
 
-                ratingInfo.tvImdbRated.text = details.rated ?: ""
-                ratingInfo.tvImdbRating.text = details.formattedRating
-                ratingInfo.tvImdbVotes.text = details.formattedVotes
+                ratingInfo.tvTraktRated.text = details.rated ?: ""
+                ratingInfo.tvTraktRating.text = details.formattedRating
+                ratingInfo.tvTraktVotes.text = details.formattedVotes
 
                 loadImage(details.posterUrl ?: "")
 

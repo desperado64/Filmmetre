@@ -26,11 +26,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
         setListSummary(homepageListPreference,getString(R.string.homepage_list_selected));
         homepageListPreferenceSetOnClick(homepageListPreference)
 
-        val imdbLangListPreference: ListPreference? = preferenceManager.findPreference<ListPreference>(getString(R.string.key_imdb))
-        setListEntries(imdbLangListPreference,readRawFile(R.raw.imdb_name))
-        setListEntrieValues(imdbLangListPreference,readRawFile(R.raw.imdb_value))
-        setListSummary(imdbLangListPreference,getString(R.string.trakt_detail_language_selected));
-        imdbLangListPreferenceSetOnClick(imdbLangListPreference)
+        val traktLangListPreference: ListPreference? = preferenceManager.findPreference<ListPreference>(getString(R.string.key_trakt))
+        setListEntries(traktLangListPreference,readRawFile(R.raw.trakt_name))
+        setListEntrieValues(traktLangListPreference,readRawFile(R.raw.trakt_value))
+        setListSummary(traktLangListPreference,getString(R.string.trakt_detail_language_selected));
+        traktLangListPreferenceSetOnClick(traktLangListPreference)
 
         val tmdbLangListPreference: ListPreference? = preferenceManager.findPreference<ListPreference>(getString(R.string.key_tmdb))
         setListEntries(tmdbLangListPreference,readRawFile(R.raw.tmdb_name))
@@ -60,13 +60,13 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
     }
 
-    private fun imdbLangListPreferenceSetOnClick(imdbLangListPreference: ListPreference?) {
-        imdbLangListPreference?.let {
+    private fun traktLangListPreferenceSetOnClick(traktLangListPreference: ListPreference?) {
+        traktLangListPreference?.let {
             it.onPreferenceChangeListener =
                 Preference.OnPreferenceChangeListener { preference, newValue ->
                     val editor:SharedPreferences.Editor = PreferenceManager.getDefaultSharedPreferences(requireContext()).edit()
-                    editor.remove(ConstVariable.PREF_IMDB_LANGUAGE)
-                    editor.putString(ConstVariable.PREF_IMDB_LANGUAGE,newValue.toString())
+                    editor.remove(ConstVariable.PREF_TRAKT_LANGUAGE)
+                    editor.putString(ConstVariable.PREF_TRAKT_LANGUAGE,newValue.toString())
                     editor.apply()
                     it.value = newValue.toString()
                     setListSummary(it,getString(R.string.trakt_detail_language_selected))
@@ -98,11 +98,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private fun setHomepageListEntries(): Array<String> {
         val arrayList = arrayListOf<String>()
 
-        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbTrending))
-        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbBoxOffice))
-        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbAnticipated))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.TraktTrending))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.TraktBoxOffice))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.TraktAnticipated))
         arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.Popular))
-        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbMostWatched))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.TraktMostWatched))
 
         arrayList.add(getString(R.string.Tmdb) + " " + getString(R.string.NowPlaying))
         arrayList.add(getString(R.string.Tmdb) + " " + getString(R.string.UpComing))

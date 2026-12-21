@@ -38,7 +38,7 @@ class RatingViewModel : ViewModel() {
         }
     }
 
-    fun parseImdbDetails(
+    fun parseTraktDetails(
         id: String,
         language: String,
         secondary: Boolean = false
@@ -51,12 +51,12 @@ class RatingViewModel : ViewModel() {
         viewModelScope.launch {
             getMovieDetailsUseCase(id, language)
                 .onSuccess { details ->
-                    ratingResult.imdbDetails = details
+                    ratingResult.traktDetails = details
                     liveData.value = ratingResult
                     if (!secondary) errMsg.value = false
                 }
                 .onFailure { error ->
-                    Log.e(TAG, "IMDB details could not be loaded", error)
+                    Log.e(TAG, "TRAKT details could not be loaded", error)
                     if (!secondary) errMsg.value = true
                 }
             if (!secondary) isLoading.value = false

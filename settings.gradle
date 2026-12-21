@@ -8,7 +8,7 @@ pluginManagement {
 
 include ':app'
 include ':common'
-include ':imdb'
+include ':trakt'
 include ':tmdb'
 include ':ads'
 rootProject.name = "Filmmetre"

@@ -1,14 +1,14 @@
 <resources>
-    <string name="app_name">电影仪</string>
+    <string name="app_name">ç”µå½±ä»ª</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">@string/app_name</string>
     <string name="nav_header_subtitle">v1.0.3</string>
     <string name="nav_header_desc">Navigation header</string>
 
-    <string name="action_settings">设定</string>
-    <string name="action_search">搜索</string>
-    <string name="action_about">关于</string>
+    <string name="action_settings">è®¾å®š</string>
+    <string name="action_search">æœç´¢</string>
+    <string name="action_about">å…³äº</string>
 
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Gallery</string>
@@ -16,19 +16,19 @@
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">下一个</string>
-    <string name="previous">以前的</string>
+    <string name="next">ä¸‹ä¸€ä¸ª</string>
+    <string name="previous">ä»¥å‰çš„</string>
 
     <string name="hello_first_fragment">Hello first fragment</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
     <string name="tab_text_1">Tab 1</string>
     <string name="tab_text_2">Tab 2</string>
-    <string name="title_activity_tmdb_catalog">Tmdb电影目录</string>
-    <string name="title_activity_tmdb_details">Tmdb电影详细信息</string>
-    <string name="title_activity_tmdb_person_details">Tmdb人员信息</string>
-    <string name="title_activity_imdb_catalog">Trakt电影目录</string>
-    <string name="title_activity_imdb_details">Trakt电影详细信息</string>
-    <string name="title_activity_imdb_person_details">Trakt人员信息</string>
+    <string name="title_activity_tmdb_catalog">Tmdbç”µå½±ç›®å½•</string>
+    <string name="title_activity_tmdb_details">Tmdbç”µå½±è¯¦ç»†ä¿¡æ¯</string>
+    <string name="title_activity_tmdb_person_details">Tmdbäººå‘˜ä¿¡æ¯</string>
+    <string name="title_activity_trakt_catalog">Traktç”µå½±ç›®å½•</string>
+    <string name="title_activity_trakt_details">Traktç”µå½±è¯¦ç»†ä¿¡æ¯</string>
+    <string name="title_activity_trakt_person_details">Traktäººå‘˜ä¿¡æ¯</string>
     <string name="title_activity_ratings">@string/Ratings</string>
     <string name="title_activity_main">@string/app_name</string>
     <!-- Preference Titles -->
@@ -46,16 +46,15 @@
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
     <string name="title_activity_settings">@string/action_settings</string>
 
-    <string name="Imdb">Imdb</string>
     <string name="Tmdb">Tmdb</string>
     <string name="TheMovieDatabase">The Movie Database</string>
-    <string name="menu">菜单</string>
-    <string name="licence_information">许可证信息</string>
-    <string name="privacy_policy">隐私政策</string>
-    <string name="changelog">变更日志</string>
+    <string name="menu">èœå•</string>
+    <string name="licence_information">è®¸å¯è¯ä¿¡æ¯</string>
+    <string name="privacy_policy">éšç§æ”¿ç­–</string>
+    <string name="changelog">å˜æ›´æ—¥å¿—</string>
 
-    <string name="english">英语</string>
-    <string name="chinese">中国人</string>
-    <string name="turkish">土耳其</string>
+    <string name="english">è‹±è¯­</string>
+    <string name="chinese">ä¸­å›½äºº</string>
+    <string name="turkish">åœŸè€³å…¶</string>
 
 </resources>

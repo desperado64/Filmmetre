@@ -44,7 +44,7 @@ android {
 
 dependencies {
     implementation project(':common')
-    implementation project(':imdb')
+    implementation project(':trakt')
     implementation project(':tmdb')
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     testImplementation libs.junit

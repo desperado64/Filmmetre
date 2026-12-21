@@ -32,21 +32,21 @@
         <item android:title="@string/Trakt">
             <menu>
                 <group android:checkableBehavior="single">
-                   <item android:id="@+id/nav_imdb_this_week"
+                   <item android:id="@+id/nav_trakt_this_week"
                        android:icon="@drawable/ic_baseline_calendar_today_white_24"
-                       android:title="@string/ImdbTrending" />
-                   <item android:id="@+id/nav_imdb_now_playing"
+                       android:title="@string/TraktTrending" />
+                   <item android:id="@+id/nav_trakt_now_playing"
                        android:icon="@drawable/ic_outline_play_circle_white_24"
-                       android:title="@string/ImdbBoxOffice" />
-                   <item android:id="@+id/nav_imdb_coming_soon"
+                       android:title="@string/TraktBoxOffice" />
+                   <item android:id="@+id/nav_trakt_coming_soon"
                        android:icon="@drawable/ic_outline_access_time_white_24"
-                       android:title="@string/ImdbAnticipated" />
-                   <item android:id="@+id/nav_imdb_top"
+                       android:title="@string/TraktAnticipated" />
+                   <item android:id="@+id/nav_trakt_top"
                        android:icon="@drawable/ic_baseline_arrow_circle_up_white_24"
                        android:title="@string/Popular" />
-                   <item android:id="@+id/nav_imdb_bottom"
+                   <item android:id="@+id/nav_trakt_bottom"
                        android:icon="@drawable/ic_baseline_arrow_circle_down_white_24"
-                       android:title="@string/ImdbMostWatched" />
+                       android:title="@string/TraktMostWatched" />
                </group>
             </menu>
         </item>
