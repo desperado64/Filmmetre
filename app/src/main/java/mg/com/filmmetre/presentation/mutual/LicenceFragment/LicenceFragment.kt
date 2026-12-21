@@ -1,19 +1,18 @@
 package mg.com.filmmetre.presentation.mutual.LicenceFragment
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.webkit.WebView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-// Ads disabled: import com.google.android.gms.ads.AdView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import mg.com.filmmetre.R
-import mg.com.filmmetre.presentation.mutual.Activity.about.AboutFragment
-// Ads disabled: import mg.com.filmmetre.util.firebase.AdmobClass
-import mg.com.filmmetre.util.functions.SpecialFragmentMethods
-
+import mg.com.filmmetre.adapter.CollapseTextAdapter
 
 class LicenceFragment : Fragment() {
 
@@ -21,52 +20,35 @@ class LicenceFragment : Fragment() {
         fun newInstance() = LicenceFragment()
     }
 
+    private lateinit var viewModel: LicenceViewModel
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.webview_fab,container,false)
+        return inflater.inflate(R.layout.licence_fragment, container, false)
     }
-
-    lateinit var viewModel: LicenceViewModel
-//    private val mAdView: AdView? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this).get(LicenceViewModel::class.java)
 
-        val wvContent = view.findViewById<WebView>(R.id.wvContent)
-        val fab = view.findViewById<FloatingActionButton>(R.id.fab)
-        fab.setOnClickListener { view ->
-            SpecialFragmentMethods.replaceFragment(parentFragmentManager,
-                R.id.mainfragment,
-                AboutFragment.newInstance())
+        requireActivity().title = getString(R.string.licence_information)
+
+        val mDataList = view.findViewById<RecyclerView>(R.id.datalist)
+        mDataList.layoutManager = LinearLayoutManager(requireContext())
+        mDataList.adapter = CollapseTextAdapter(viewModel.getList(requireContext()))
+
+        val openTmdb = View.OnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.tmdb_website))))
         }
+        view.findViewById<View>(R.id.tmdbAttribution).setOnClickListener(openTmdb)
+        view.findViewById<View>(R.id.tvTmdbLink).setOnClickListener(openTmdb)
 
-        val str =  viewModel.getLicence(this.requireContext());
-        SpecialFragmentMethods.loadAdvancedDataWebview(wvContent,str)
-
-//        AdmobClass().newBanner(requireView(), requireActivity())
+        val fab = view.findViewById<FloatingActionButton>(R.id.fab)
+        fab.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
     }
-
-//    // [START add_lifecycle_methods]
-//    /** Called when leaving the activity  */
-//    override fun onPause() {
-//        super.onPause()
-//        mAdView?.pause()
-//    }
-//
-//    /** Called when returning to the activity  */
-//    override fun onResume() {
-//        super.onResume()
-//        mAdView?.resume()
-//    }
-//
-//    /** Called before the activity is destroyed  */
-//    override fun onDestroy() {
-//        super.onDestroy()
-//        mAdView?.destroy()
-//    }
-//    // [END add_lifecycle_methods]
 }

@@ -22,6 +22,7 @@ import mg.com.filmmetre.presentation.tmdb.Activity.poster.TmdbPosterFragment
 import mg.com.filmmetre.presentation.tmdb.TmdbSearchFragment.TmdbSearchFragment
 // Ads disabled: import mg.com.filmmetre.util.firebase.AdmobClass
 // Ads disabled: import mg.com.filmmetre.util.firebase.EUMessagesConsent
+import mg.com.filmmetre.util.functions.EdgeToEdge
 import mg.com.filmmetre.util.functions.SharedMethods
 import mg.com.filmmetre.util.functions.SharedPreferences
 import mg.com.filmmetre.util.functions.SpecialFragmentMethods
@@ -38,6 +39,9 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
         super.onCreate(savedInstanceState)
 //        SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
         setContentView(R.layout.activity_main)
+        EdgeToEdge.setupWindow(this)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyContentInsets(findViewById(R.id.mainfragment))
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
 
@@ -62,9 +66,21 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
             this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close
         )
         drawer.addDrawerListener(toggle)
+        drawer.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                EdgeToEdge.setLightStatusBarIcons(this@MainActivity, slideOffset > 0f)
+                super.onDrawerSlide(drawerView, slideOffset)
+            }
+
+            override fun onDrawerClosed(drawerView: View) {
+                EdgeToEdge.setLightStatusBarIcons(this@MainActivity, false)
+                super.onDrawerClosed(drawerView)
+            }
+        })
         toggle.syncState()
 
         val navigationView = findViewById<View>(R.id.nav_view) as NavigationView
+        EdgeToEdge.applyVerticalInsets(navigationView)
         navigationView.setNavigationItemSelectedListener(this)
 //        navigationView.menu.clear()
 //        navigationView.inflateMenu(R.menu.main2)

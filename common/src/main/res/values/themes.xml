@@ -18,9 +18,15 @@
     </style>
 
 
-    <style name="Theme.Filmmetre.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
+    <style name="Theme.Filmmetre.NoActionBar" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/primaryColor</item>
+        <item name="colorPrimaryVariant">@color/primaryDarkColor</item>
+        <item name="colorPrimaryDark">@color/primaryDarkColor</item>
+        <item name="colorOnPrimary">@color/primaryLightColor</item>
+        <item name="colorSecondary">@color/secondaryColor</item>
+        <item name="colorSecondaryVariant">@color/secondaryDarkColor</item>
+        <item name="colorOnSecondary">@color/secondaryLightColor</item>
+        <item name="colorAccent">@color/primaryColor</item>
     </style>
 
     <style name="Theme.Filmmetre.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />

@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import mg.com.filmmetre.R
 import mg.com.filmmetre.presentation.mutual.Activity.rating.RatingFragment
 import mg.com.filmmetre.util.functions.ConstVariable
+import mg.com.filmmetre.util.functions.EdgeToEdge
 import mg.com.filmmetre.util.functions.SharedMethods
 import mg.com.filmmetre.util.functions.SharedPreferences
 import mg.com.filmmetre.util.functions.SpecialFragmentMethods
@@ -19,6 +20,10 @@ class RatingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.rating_activity)
+        setSupportActionBar(findViewById(R.id.toolbar))
+        EdgeToEdge.setupWindow(this)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyContentInsets(findViewById(R.id.container))
 //        MutualMethods.statusBatColor(this,window)
 
 //        SharedMethods.setLocale(this, SharedPreferences().getAppLanguage(this))

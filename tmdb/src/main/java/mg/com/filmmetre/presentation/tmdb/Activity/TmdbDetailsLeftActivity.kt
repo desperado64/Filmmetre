@@ -18,6 +18,7 @@ import mg.com.filmmetre.presentation.tmdb.TmdbReviewsFragmnent.TmdbReviewsFragme
 import mg.com.filmmetre.presentation.tmdb.TmdbSimilarFragment.TmdbSimilarFragment
 // Ads disabled: import mg.com.filmmetre.util.firebase.AdmobClass
 import mg.com.filmmetre.util.functions.ConstVariable
+import mg.com.filmmetre.util.functions.EdgeToEdge
 import mg.com.filmmetre.util.functions.SharedMethods
 import mg.com.filmmetre.util.functions.SharedPreferences
 import mg.com.filmmetre.util.functions.SpecialFragmentMethods
@@ -34,6 +35,14 @@ open class TmdbDetailsLeftActivity : AppCompatActivity() {
         val view = binding.root
 //        setContentView(R.layout.tmdb_details_activity)
         setContentView(view)
+        setSupportActionBar(findViewById(R.id.toolbar))
+        supportActionBar?.setHomeButtonEnabled(true)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
+        EdgeToEdge.setupWindow(this, darkNavigationBarIcons = false)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyBottomInset(findViewById(R.id.tabLayout))
+        EdgeToEdge.applySideInsets(findViewById(R.id.mainfragment))
  //       setSupportActionBar(findViewById(R.id.toolbar))
 
 //        MutualMethods.statusBatColor(this,window)
@@ -41,11 +50,6 @@ open class TmdbDetailsLeftActivity : AppCompatActivity() {
         // Ads disabled: AdmobClass().newInterstitialAd(this)
 
         if (savedInstanceState == null) {
-
-            supportActionBar?.setHomeButtonEnabled(true)
-            supportActionBar?.setDisplayHomeAsUpEnabled(true)
-            supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
-
 
             val movieId: Int = Integer.parseInt(intent.extras?.getString(ConstVariable.ID) ?: "0")
 

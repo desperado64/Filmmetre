@@ -7,6 +7,7 @@ import android.view.MenuItem
 import mg.com.filmmetre.imdb.R
 import mg.com.filmmetre.presentation.imdb.Activity.poster.ImdbPosterFragment
 import mg.com.filmmetre.util.functions.ConstVariable
+import mg.com.filmmetre.util.functions.EdgeToEdge
 
 class ImdbPosterActivity : AppCompatActivity() {
 
@@ -14,11 +15,14 @@ class ImdbPosterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.imdb_poster_activity)
+        setSupportActionBar(findViewById(R.id.toolbar))
+        supportActionBar?.setHomeButtonEnabled(true)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
+        EdgeToEdge.setupWindow(this)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyContentInsets(findViewById(R.id.container))
         if (savedInstanceState == null) {
-
-            supportActionBar?.setHomeButtonEnabled(true)
-            supportActionBar?.setDisplayHomeAsUpEnabled(true)
-            supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
 
             val position = intent.extras?.getInt(ConstVariable.POSITION) ?: 0
 

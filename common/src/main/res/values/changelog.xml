@@ -6,11 +6,19 @@
     <string name="changelog_0">Errors were corrected. </string>
     <string name="changelog_1">Chinese and Turkish languages have also been added to the application.</string>
 
-    <string name="licence_1">Icons8.com  for the website icons used. </string>
-    <string name="licence_2">myapifilms.com was used for Imdb </string>
-    <string name="licence_3">TMDb api was used. </string>
-    <string name="licence_4">Retrofit,adapter-rxjava2,converter-gson 2.9.0  was used. </string>
-    <string name="licence_5">Glide 4.11.0 was used. </string>
-    <string name="licence_6">RectiveX RxJava 2.2.8 was used. </string>
-    <string name="licence_7">RectiveX RxJAndroid 2.1.1 was used. </string>
+    <string name="licence_1">Icons8.com was used for the website icons.</string>
+    <string name="licence_2">MyApiFilms was used for IMDb data.</string>
+    <string name="licence_3">The TMDB API was used for movie data and images.</string>
+    <string name="licence_4">Retrofit 3.0.0 and Gson converter were used.</string>
+    <string name="licence_5">Glide 5.0.10 was used.</string>
+
+    <string name="licence_title_icons8">Icons8</string>
+    <string name="licence_title_imdb">MyApiFilms (IMDb)</string>
+    <string name="licence_title_tmdb">The Movie Database (TMDB)</string>
+    <string name="licence_title_retrofit">Retrofit</string>
+    <string name="licence_title_glide">Glide</string>
+
+    <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="tmdb_website">https://www.themoviedb.org/</string>
+    <string name="tmdb_logo_desc">TMDB</string>
 </resources>

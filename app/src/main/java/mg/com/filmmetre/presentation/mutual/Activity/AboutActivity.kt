@@ -6,6 +6,7 @@ import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import mg.com.filmmetre.R
 import mg.com.filmmetre.presentation.mutual.Activity.about.AboutFragment
+import mg.com.filmmetre.util.functions.EdgeToEdge
 import mg.com.filmmetre.util.functions.SharedMethods
 import mg.com.filmmetre.util.functions.SharedPreferences
 import mg.com.filmmetre.util.functions.SpecialFragmentMethods
@@ -16,6 +17,10 @@ class AboutActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_layout)
+        setSupportActionBar(findViewById(R.id.toolbar))
+        EdgeToEdge.setupWindow(this)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyContentInsets(findViewById(R.id.mainfragment))
 
 //        SharedMethods.setLocale(this, SharedPreferences().getAppLanguage(this))
 
@@ -23,7 +28,9 @@ class AboutActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
 
-        SpecialFragmentMethods.replaceFragment(supportFragmentManager,R.id.mainfragment,AboutFragment.newInstance())
+        if (savedInstanceState == null) {
+            SpecialFragmentMethods.replaceFragment(supportFragmentManager,R.id.mainfragment,AboutFragment.newInstance())
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -31,7 +38,7 @@ class AboutActivity : AppCompatActivity() {
         when(item.itemId)
         {
             android.R.id.home -> {
-                onBackPressed()
+                onBackPressedDispatcher.onBackPressed()
                 return true;
             }
         }

@@ -3,11 +3,12 @@ package mg.com.filmmetre.presentation.mutual.Activity.about
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.system.Os.link
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import mg.com.filmmetre.R
@@ -18,40 +19,53 @@ import mg.com.filmmetre.presentation.mutual.AppInfoFragment.AppInfoFragment
 import mg.com.filmmetre.presentation.mutual.ChangelogFragment.ChangelogFragment
 import mg.com.filmmetre.presentation.mutual.LicenceFragment.LicenceFragment
 import mg.com.filmmetre.util.functions.ConstVariable
-import mg.com.filmmetre.util.functions.SpecialFragmentMethods
 
 
-class AboutFragment : Fragment()
-{
+class AboutFragment : Fragment() {
+
     companion object {
         fun newInstance() = AboutFragment()
     }
 
     private lateinit var viewModel: AboutViewModel
+    private var menuView: View? = null
+
+    private val backCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            childFragmentManager.popBackStack()
+        }
+    }
+
+    private val backStackListener = FragmentManager.OnBackStackChangedListener {
+        updateMenuState()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-       return inflater.inflate(R.layout.lst_recyclerview, container, false)
+        return inflater.inflate(R.layout.about_menu_fragment, container, false)
     }
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this).get(AboutViewModel::class.java)
 
-        setBarTitle(getString(R.string.action_about))
+        menuView = view.findViewById(R.id.include)
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backCallback)
+        childFragmentManager.addOnBackStackChangedListener(backStackListener)
+        updateMenuState()
 
-        val mDataList: RecyclerView = requireView().findViewById(R.id.datalist)
+        val mDataList: RecyclerView = view.findViewById(R.id.datalist)
         InitializedRecycler.AutoFitGridLayoutManager(
-            this.requireContext(),
+            requireContext(),
             150,
             R.dimen.fab_margin_2,
             mDataList
         )
 
-        mDataList.adapter = SingListAdapter(viewModel.getAboutList(this.requireContext()))
+        mDataList.adapter = SingListAdapter(viewModel.getAboutList(requireContext()))
 
         mDataList.addOnItemTouchListener(
             RecyclerItemClickListener(
@@ -60,56 +74,46 @@ class AboutFragment : Fragment()
                 object : RecyclerItemClickListener.OnItemClickListener {
                     override fun onItemClick(view: View?, position: Int) {
                         when (position) {
-                            0 -> {
-                                setBarTitle(getString(R.string.action_about))
-                                SpecialFragmentMethods.replaceFragment(
-                                    parentFragmentManager,
-                                    R.id.mainfragment,
-                                    AppInfoFragment.newInstance()
-                                )
-                            }
-                            1 -> {
-                                setBarTitle(getString(R.string.licence_information))
-                                SpecialFragmentMethods.replaceFragment(
-                                    parentFragmentManager,
-                                    R.id.mainfragment,
-                                    LicenceFragment.newInstance()
-                                )
-                            }
-                            2 -> {
-                                setBarTitle(getString(R.string.changelog))
-                                SpecialFragmentMethods.replaceFragment(
-                                    parentFragmentManager,
-                                    R.id.mainfragment,
-                                    ChangelogFragment.newInstance()
-                                )
-                            }
+                            0 -> openSubFragment(AppInfoFragment.newInstance())
+                            1 -> openSubFragment(LicenceFragment.newInstance())
+                            2 -> openSubFragment(ChangelogFragment.newInstance())
                             3 -> {
-                                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(ConstVariable.PRIVACY_POLICY))
+                                val browserIntent = Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse(ConstVariable.PRIVACY_POLICY)
+                                )
                                 startActivity(browserIntent)
                             }
-                            else -> {
-                                setBarTitle(getString(R.string.action_about))
-                                SpecialFragmentMethods.replaceFragment(
-                                    parentFragmentManager,
-                                    R.id.mainfragment,
-                                    ChangelogFragment.newInstance()
-                                )
-                            }
                         }
-
                     }
 
                     override fun onLongItemClick(view: View?, position: Int) {
-
                     }
-
                 })
         )
     }
 
+    override fun onDestroyView() {
+        childFragmentManager.removeOnBackStackChangedListener(backStackListener)
+        backCallback.remove()
+        menuView = null
+        super.onDestroyView()
+    }
 
-    private fun setBarTitle(title: String) {
-       activity?.title = title
+    private fun updateMenuState() {
+        val subShown = childFragmentManager.backStackEntryCount > 0
+        menuView?.visibility = if (subShown) View.GONE else View.VISIBLE
+        backCallback.isEnabled = subShown
+        if (!subShown) {
+            requireActivity().title = getString(R.string.action_about)
+        }
+    }
+
+    private fun openSubFragment(fragment: Fragment) {
+        menuView?.visibility = View.GONE
+        childFragmentManager.beginTransaction()
+            .replace(R.id.base_fragment, fragment)
+            .addToBackStack(null)
+            .commit()
     }
 }

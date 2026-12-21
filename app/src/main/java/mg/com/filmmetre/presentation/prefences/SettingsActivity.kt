@@ -5,6 +5,7 @@ import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 //import androidx.preference.PreferenceFragmentCompat
 import mg.com.filmmetre.R
+import mg.com.filmmetre.util.functions.EdgeToEdge
 //import mg.com.filmmetre.util.functions.SharedMethods
 //import mg.com.filmmetre.util.functions.SharedPreferences
 
@@ -13,6 +14,10 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_layout)
+        setSupportActionBar(findViewById(R.id.toolbar))
+        EdgeToEdge.setupWindow(this)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyContentInsets(findViewById(R.id.mainfragment))
 //        SharedMethods.setLocale(this, SharedPreferences().getAppLanguage(this))
 
         if (savedInstanceState == null) {

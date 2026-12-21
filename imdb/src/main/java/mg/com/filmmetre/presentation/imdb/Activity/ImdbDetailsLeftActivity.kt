@@ -10,6 +10,7 @@ import mg.com.filmmetre.imdb.R
 import mg.com.filmmetre.presentation.imdb.Activity.details.ImdbDetailsFragment
 // Ads disabled: import mg.com.filmmetre.util.firebase.AdmobClass
 import mg.com.filmmetre.util.functions.ConstVariable
+import mg.com.filmmetre.util.functions.EdgeToEdge
 import mg.com.filmmetre.util.functions.SharedMethods
 
 open class ImdbDetailsLeftActivity : AppCompatActivity() {
@@ -18,6 +19,13 @@ open class ImdbDetailsLeftActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.imdb_details_activity)
+        setSupportActionBar(findViewById(R.id.toolbar))
+        supportActionBar?.setHomeButtonEnabled(true)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
+        EdgeToEdge.setupWindow(this)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyContentInsets(findViewById(R.id.content_root))
 //        MutualMethods.statusBatColor(this,window)
 
         // Ads disabled: AdmobClass().newInterstitialAd(this)
@@ -40,10 +48,6 @@ open class ImdbDetailsLeftActivity : AppCompatActivity() {
 
                 // Ads disabled: SharedMethods.showInterstitialAd(this)
             }
-
-            supportActionBar?.setHomeButtonEnabled(true)
-            supportActionBar?.setDisplayHomeAsUpEnabled(true)
-            supportActionBar?.setDefaultDisplayHomeAsUpEnabled(true)
 
             supportFragmentManager.beginTransaction()
                 .replace(R.id.container, ImdbDetailsFragment.newInstance(id))
