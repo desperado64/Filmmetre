@@ -38,41 +38,41 @@ class RatingViewModel : ViewModel() {
         }
     }
 
-    fun parseImdbDetails(id: String, language: String) {
-        errMsg.value = false
-        isLoading.value = true
+    fun parseImdbDetails(
+        id: String,
+        language: String,
+        secondary: Boolean = false
+    ) {
+        if (!secondary) {
+            errMsg.value = false
+            isLoading.value = true
+        }
 
         viewModelScope.launch {
             getMovieDetailsUseCase(id, language)
                 .onSuccess { details ->
                     ratingResult.imdbDetails = details
                     liveData.value = ratingResult
-                    errMsg.value = false
+                    if (!secondary) errMsg.value = false
                 }
                 .onFailure { error ->
-                    errMsg.value = true
                     Log.e(TAG, "IMDB details could not be loaded", error)
+                    if (!secondary) errMsg.value = true
                 }
-            isLoading.value = false
+            if (!secondary) isLoading.value = false
         }
     }
 
     fun parseTmdbFindDetails(externalId: String, language: String) {
-        errMsg.value = false
-        isLoading.value = true
-
         viewModelScope.launch {
             findTmdbByImdbIdUseCase(externalId, language)
                 .onSuccess { find ->
                     ratingResult.tmdbFind = find
                     liveData.value = ratingResult
-                    errMsg.value = false
                 }
                 .onFailure { error ->
-                    errMsg.value = true
                     Log.e(TAG, "TMDB find could not be loaded", error)
                 }
-            isLoading.value = false
         }
     }
 

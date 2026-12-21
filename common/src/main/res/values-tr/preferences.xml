@@ -9,6 +9,8 @@
 
     <string name="key_imdb">key_imdb</string>
     <string name="imdb_list_selected">Seçilen Dil:</string>
+    <string name="trakt_detail_language_title">Trakt (Film Detayı)</string>
+    <string name="trakt_detail_language_selected">Seçilen Film Detayı Dili:</string>
 
     <string name="key_tmdb">key_tmdb</string>
     <string name="tmdb_list_selected">@string/imdb_list_selected</string>

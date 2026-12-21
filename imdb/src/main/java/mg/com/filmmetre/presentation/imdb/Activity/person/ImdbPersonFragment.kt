@@ -122,20 +122,8 @@ class ImdbPersonFragment : Fragment() {
         glide.SetImageView(person.photoUrl, this.requireContext(), movieDetailTitle2.ivPoster, 5)
 
         lblOverview.tvOverview.text = person.bio
-        imdbPersonInfo.tvHeight.text = person.height ?: getString(R.string.Unknown)
         imdbPersonInfo.tvDepartment.text = person.actorActress ?: getString(R.string.Unknown)
-        imdbPersonInfo.tvUniqueName.text = person.uniqueName ?: getString(R.string.Unknown)
-
         imdbPersonInfo.tvPlaceOfBirth.text = person.placeOfBirth ?: getString(R.string.Unknown)
-        imdbPersonInfo.tvPlaceOfDead.text = person.placeOfDeath ?: getString(R.string.Unknown)
-
-        if (person.alternateNames.isNotEmpty()) {
-            imdbPersonInfo.tvAlsoKnownAs.text = person.alternateNames.joinToString(separator = "|")
-        }
-
-        if (person.nicknames.isNotEmpty()) {
-            imdbPersonInfo.tvNickNames.text = person.nicknames.joinToString(separator = "|")
-        }
 
         if (person.filmographySections.isNotEmpty()) {
             for ((index, value) in person.filmographySections.withIndex()) {

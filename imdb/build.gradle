@@ -19,7 +19,7 @@ android {
 
     defaultConfig {
         minSdkVersion 24
-        buildConfigField "String", "IMDB_API_KEY", "\"${secret('IMDB_API_KEY')}\""
+        buildConfigField "String", "TRAKT_CLIENT_ID", "\"${secret('TRAKT_CLIENT_ID')}\""
     }
 
     buildFeatures {

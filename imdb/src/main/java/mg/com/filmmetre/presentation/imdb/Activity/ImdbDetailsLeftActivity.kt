@@ -38,7 +38,7 @@ open class ImdbDetailsLeftActivity : AppCompatActivity() {
             fab.setOnClickListener { view ->
                 val bundle = Bundle()
                 bundle.putString(ConstVariable.ID,id)
-                bundle.putString(ConstVariable.TYPE,getString(R.string.Imdb))
+                bundle.putString(ConstVariable.TYPE,getString(R.string.Trakt))
                 val intent = Intent().setClassName(
                     this,
                     "mg.com.filmmetre.presentation.mutual.Activity.RatingActivity"

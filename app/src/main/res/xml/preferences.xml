@@ -24,7 +24,7 @@
         <ListPreference
             android:defaultValue="en-us"
             android:key="@string/key_imdb"
-            android:title="@string/Imdb"
+            android:title="@string/trakt_detail_language_title"
             android:summary="@string/imdb_list_selected"/>
 
         <ListPreference

@@ -6,17 +6,14 @@ import mg.com.filmmetre.imdb.R
 import mg.com.filmmetre.model.main.TextList
 
 class ImdbFragmentViewModel : ViewModel() {
-    // TODO: Implement the ViewModel
 
-    fun createList(context:Context):MutableList<TextList>
-    {
+    fun createList(context: Context): MutableList<TextList> {
         val list: MutableList<TextList> = mutableListOf()
-        list.add(TextList("TW",context.getString(R.string.ThisWeek)))
-        list.add(TextList("NP",context.getString(R.string.NowPlaying)))
-        list.add(TextList("CS",context.getString(R.string.ComingSoon)))
-        list.add(TextList("T",context.getString(R.string.Top)))
-        list.add(TextList("B",context.getString(R.string.Bottom)))
-
-        return list;
+        list.add(TextList("TR", context.getString(R.string.ImdbTrending)))
+        list.add(TextList("BO", context.getString(R.string.ImdbBoxOffice)))
+        list.add(TextList("AN", context.getString(R.string.ImdbAnticipated)))
+        list.add(TextList("PO", context.getString(R.string.Popular)))
+        list.add(TextList("MW", context.getString(R.string.ImdbMostWatched)))
+        return list
     }
 }

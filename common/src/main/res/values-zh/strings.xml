@@ -26,9 +26,9 @@
     <string name="title_activity_tmdb_catalog">Tmdb电影目录</string>
     <string name="title_activity_tmdb_details">Tmdb电影详细信息</string>
     <string name="title_activity_tmdb_person_details">Tmdb人员信息</string>
-    <string name="title_activity_imdb_catalog">Imdb电影目录</string>
-    <string name="title_activity_imdb_details">Imdb电影详细信息</string>
-    <string name="title_activity_imdb_person_details">Imdb人员信息</string>
+    <string name="title_activity_imdb_catalog">Trakt电影目录</string>
+    <string name="title_activity_imdb_details">Trakt电影详细信息</string>
+    <string name="title_activity_imdb_person_details">Trakt人员信息</string>
     <string name="title_activity_ratings">@string/Ratings</string>
     <string name="title_activity_main">@string/app_name</string>
     <!-- Preference Titles -->

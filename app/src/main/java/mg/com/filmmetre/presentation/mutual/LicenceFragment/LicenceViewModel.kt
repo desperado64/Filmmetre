@@ -14,8 +14,10 @@ class LicenceViewModel : ViewModel() {
                 context.getString(R.string.licence_1) + "\nhttps://icons8.com"
             ),
             CollapseText(
-                context.getString(R.string.licence_title_imdb),
-                context.getString(R.string.licence_2) + "\nhttps://www.myapifilms.com"
+                context.getString(R.string.licence_title_trakt),
+                context.getString(R.string.licence_2) +
+                        "\n" + context.getString(R.string.trakt_attribution) +
+                        "\nhttps://trakt.tv"
             ),
             CollapseText(
                 context.getString(R.string.licence_title_tmdb),

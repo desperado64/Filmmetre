@@ -29,24 +29,24 @@
             </menu>
         </item>
 
-        <item android:title="@string/Imdb">
+        <item android:title="@string/Trakt">
             <menu>
                 <group android:checkableBehavior="single">
                    <item android:id="@+id/nav_imdb_this_week"
                        android:icon="@drawable/ic_baseline_calendar_today_white_24"
-                       android:title="@string/ThisWeek" />
+                       android:title="@string/ImdbTrending" />
                    <item android:id="@+id/nav_imdb_now_playing"
                        android:icon="@drawable/ic_outline_play_circle_white_24"
-                       android:title="@string/NowPlaying" />
+                       android:title="@string/ImdbBoxOffice" />
                    <item android:id="@+id/nav_imdb_coming_soon"
                        android:icon="@drawable/ic_outline_access_time_white_24"
-                       android:title="@string/ComingSoon" />
+                       android:title="@string/ImdbAnticipated" />
                    <item android:id="@+id/nav_imdb_top"
                        android:icon="@drawable/ic_baseline_arrow_circle_up_white_24"
-                       android:title="@string/Top" />
+                       android:title="@string/Popular" />
                    <item android:id="@+id/nav_imdb_bottom"
                        android:icon="@drawable/ic_baseline_arrow_circle_down_white_24"
-                       android:title="@string/Bottom" />
+                       android:title="@string/ImdbMostWatched" />
                </group>
             </menu>
         </item>

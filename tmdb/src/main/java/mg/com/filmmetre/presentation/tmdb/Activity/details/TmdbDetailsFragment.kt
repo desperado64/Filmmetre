@@ -27,6 +27,7 @@ import mg.com.filmmetre.domain.model.TmdbMovieDetails
 import mg.com.filmmetre.model.main.PosterList
 import mg.com.filmmetre.util.functions.ConstVariable
 import mg.com.filmmetre.util.functions.SharedPreferences
+import mg.com.filmmetre.util.functions.StringFormat
 import mg.com.filmmetre.util.glide.DownloadImageSetRoundedCorners
 import mg.com.filmmetre.util.joda.DateTimeFunc
 import java.text.NumberFormat
@@ -147,7 +148,7 @@ class TmdbDetailsFragment : Fragment() {
                     ?.let { date -> DateTimeFunc.convertTrDate(date) } ?: "")
                     .plus("(" + (it.originalLanguage?.uppercase() ?: "Unknown") + ")")
             movieDetailTitle.tvDownPosterDesc.text = it.runtime?.toString().orEmpty() + " "+ getString(R.string.Minute).lowercase()
-            movieDetailTitle.tvRating.text = it.voteAverage?.toString() ?: ""
+            movieDetailTitle.tvRating.text = StringFormat.formatRating(it.voteAverage)
             movieDetailTitle.tvVote.text = numberFormat.format(it.voteCount)
 
             val ivPoster = movieDetailTitle.ivPoster

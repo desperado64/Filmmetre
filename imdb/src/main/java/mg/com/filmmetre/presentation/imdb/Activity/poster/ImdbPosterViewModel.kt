@@ -5,11 +5,11 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
-import mg.com.filmmetre.imdb.di.ImdbServiceLocator
 import mg.com.filmmetre.domain.model.ImdbMovieSummary
+import mg.com.filmmetre.domain.repository.ImdbListType
+import mg.com.filmmetre.imdb.di.ImdbServiceLocator
 import mg.com.filmmetre.model.main.PosterList
 import mg.com.filmmetre.presentation.base.BaseViewModel
-import mg.com.filmmetre.util.functions.StringFormat
 
 class ImdbPosterViewModel(application: Application) : BaseViewModel(application) {
 
@@ -17,23 +17,27 @@ class ImdbPosterViewModel(application: Application) : BaseViewModel(application)
     val errMsg = MutableLiveData<Boolean>()
     val isLoading = MutableLiveData<Boolean>()
 
-    private val getInTheatersUseCase = ImdbServiceLocator.getInTheatersUseCase
-    private val getComingSoonUseCase = ImdbServiceLocator.getComingSoonUseCase
+    private val getMoviesUseCase = ImdbServiceLocator.getMoviesUseCase
 
     fun loadPosters(position: Int, language: String) {
         errMsg.value = false
         isLoading.value = true
 
-        viewModelScope.launch {
-            val result = when (position) {
-                0, 1 -> getInTheatersUseCase(language)
-                2 -> getComingSoonUseCase(language)
-                else -> {
-                    errMsg.value = true
-                    isLoading.value = false
-                    return@launch
-                }
+        val listType = when (position) {
+            0 -> ImdbListType.TRENDING
+            1 -> ImdbListType.BOX_OFFICE
+            2 -> ImdbListType.ANTICIPATED
+            3 -> ImdbListType.POPULAR
+            4 -> ImdbListType.MOST_WATCHED
+            else -> {
+                errMsg.value = true
+                isLoading.value = false
+                return
             }
+        }
+
+        viewModelScope.launch {
+            val result = getMoviesUseCase(listType, language)
 
             result.onSuccess { movies ->
                 if (movies.isEmpty()) {
@@ -43,7 +47,7 @@ class ImdbPosterViewModel(application: Application) : BaseViewModel(application)
                     errMsg.value = false
                 }
             }.onFailure { error ->
-                Log.e(TAG, "IMDb list could not be loaded", error)
+                Log.e(TAG, "Trakt list could not be loaded", error)
                 errMsg.value = true
             }
             isLoading.value = false
@@ -55,10 +59,7 @@ class ImdbPosterViewModel(application: Application) : BaseViewModel(application)
         longText = title,
         link = posterUrl,
         rating = formattedRating,
-        shortText = releaseDate
-            ?.takeIf { it.isNotBlank() }
-            ?.let { StringFormat.convertPointDate(it) }
-            ?: ""
+        shortText = releaseDate ?: ""
     )
 
     private companion object {

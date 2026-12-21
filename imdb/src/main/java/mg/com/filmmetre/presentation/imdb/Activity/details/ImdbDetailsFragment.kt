@@ -114,13 +114,14 @@ class ImdbDetailsFragment : Fragment() {
         val lblOverview = binding.include.lblOverview
 
         movieDetailTitle.tvTitle.text = details.title
-        movieDetailTitle.tvUpPosterDesc.text =
-            details.formattedYear + " (" + (details.rated ?: "") + ")"
+        movieDetailTitle.tvUpPosterDesc.text = details.rated
+            ?.takeIf { it.isNotBlank() }
+            ?.let { "${details.formattedYear} ($it)" }
+            ?: details.formattedYear
         movieDetailTitle.tvDownPosterDesc.text = details.formattedRuntime
         movieDetailTitle.tvRating.text = details.formattedRating
         movieDetailTitle.tvVote.text = details.formattedVotes
         movieOtherInfo.tvReleaseDate.text = details.releaseDate
-        movieOtherInfo.tvMetascore.text = details.formattedMetascore
         lblOverview.tvOverview.text = details.plot
 
         val glide: DownloadImageSetRoundedCorners = DownloadImageSetRoundedCorners()

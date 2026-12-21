@@ -7,13 +7,13 @@
     <string name="changelog_1">Uygulamaya Çince ve Türkçe dilleri de eklendi.</string>
 
     <string name="licence_1">Web sitesi simgeleri için Icons8.com kullanıldı.</string>
-    <string name="licence_2">IMDb verileri için MyApiFilms kullanıldı.</string>
+    <string name="licence_2">Film verileri, puanlar ve görseller için Trakt kullanıldı.</string>
     <string name="licence_3">Film verileri ve görselleri için TMDB API kullanıldı.</string>
     <string name="licence_4">Retrofit 3.0.0 ve Gson dönüştürücü kullanıldı.</string>
     <string name="licence_5">Glide 5.0.10 kullanıldı.</string>
 
     <string name="licence_title_icons8">Icons8</string>
-    <string name="licence_title_imdb">MyApiFilms (IMDb)</string>
+    <string name="licence_title_trakt">Trakt</string>
     <string name="licence_title_tmdb">The Movie Database (TMDB)</string>
     <string name="licence_title_retrofit">Retrofit</string>
     <string name="licence_title_glide">Glide</string>
@@ -21,4 +21,5 @@
     <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
     <string name="tmdb_website">https://www.themoviedb.org/</string>
     <string name="tmdb_logo_desc">TMDB</string>
+    <string name="trakt_attribution">Filmmetre uses Trakt but is not endorsed or certified by Trakt.</string>
 </resources>

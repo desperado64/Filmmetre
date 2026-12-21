@@ -1,62 +1,58 @@
 package mg.com.filmmetre.data.repository
 
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import mg.com.filmmetre.data.mapper.toDomain
+import mg.com.filmmetre.data.mapper.toSummary
+import mg.com.filmmetre.data.remote.api.ImdbApi
+import mg.com.filmmetre.data.remote.dto.TraktTranslationDto
 import mg.com.filmmetre.domain.model.ImdbMovieDetails
 import mg.com.filmmetre.domain.model.ImdbMovieSummary
 import mg.com.filmmetre.domain.model.ImdbPersonDetails
-import mg.com.filmmetre.domain.model.toSummary
+import mg.com.filmmetre.domain.repository.ImdbListType
 import mg.com.filmmetre.domain.repository.ImdbRepository
-import mg.com.filmmetre.data.remote.api.ImdbApi
-import mg.com.filmmetre.data.remote.dto.ImdbApiErrorDto
-import mg.com.filmmetre.data.remote.request.ImdbRequestFactory
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 class ImdbRepositoryImpl(
-    private val api: ImdbApi,
-    private val requestFactory: ImdbRequestFactory = ImdbRequestFactory
+    private val api: ImdbApi
 ) : ImdbRepository {
 
     private val movieCache = ConcurrentHashMap<String, ImdbMovieDetails>()
     private val personCache = ConcurrentHashMap<String, ImdbPersonDetails>()
 
-    override suspend fun getInTheaters(language: String): Result<List<ImdbMovieSummary>> =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val response = api.getInTheaters(requestFactory.inTheaters(language))
-                response.error.orThrow()
-                val ids = response.data?.inTheaters.orEmpty()
-                    .mapNotNull { it.idIMDB }
-                    .distinct()
-
-                if (ids.isEmpty()) return@runCatching emptyList()
-
-                fetchMovieDetails(ids, language).map { it.toSummary() }
+    override suspend fun getMovies(
+        listType: ImdbListType,
+        language: String,
+        limit: Int
+    ): Result<List<ImdbMovieSummary>> = withContext(Dispatchers.IO) {
+        runCatching {
+            val movies = when (listType) {
+                ImdbListType.TRENDING -> api.getTrending().mapNotNull { it.movie }
+                ImdbListType.BOX_OFFICE -> api.getBoxOffice().mapNotNull { it.movie }
+                ImdbListType.ANTICIPATED -> api.getAnticipated().mapNotNull { it.movie }
+                ImdbListType.POPULAR -> api.getPopular()
+                ImdbListType.MOST_WATCHED -> api.getMostWatched().mapNotNull { it.movie }
             }
+            movies.map { it.toSummary() }
+                .filter { !it.id.isNullOrBlank() }
+                .distinctBy { it.id }
+                .take(limit)
         }
+    }
 
-    override suspend fun getComingSoon(language: String, limit: Int): Result<List<ImdbMovieSummary>> =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val response = api.getComingSoon(requestFactory.comingSoon(language))
-                response.error.orThrow()
-                val ids = response.data?.comingSoon.orEmpty()
-                    .flatMap { group -> group.movies.orEmpty() }
-                    .mapNotNull { it.idIMDB }
-                    .distinct()
-                    .take(limit)
-
-                if (ids.isEmpty()) return@runCatching emptyList()
-
-                fetchMovieDetails(ids, language).map { it.toSummary() }
-            }
+    override suspend fun searchMovies(
+        query: String,
+        language: String
+    ): Result<List<ImdbMovieSummary>> = withContext(Dispatchers.IO) {
+        runCatching {
+            if (query.isBlank()) return@runCatching emptyList()
+            api.searchMovies(query.trim())
+                .mapNotNull { it.movie?.toSummary() }
+                .filter { !it.id.isNullOrBlank() }
+                .distinctBy { it.id }
         }
+    }
 
     override suspend fun getMovieDetails(
         id: String,
@@ -66,16 +62,16 @@ class ImdbRepositoryImpl(
         runCatching {
             if (id.isBlank()) throw IllegalArgumentException("Movie id is empty")
 
-            val cacheKey = cacheKey(id, language)
+            val cacheKey = movieCacheKey(id, language)
             if (!forceRefresh) {
                 movieCache[cacheKey]?.let { return@runCatching it }
             }
 
-            val response = api.getMovieDetails(requestFactory.movieDetails(id, language))
-            response.error.orThrow()
-            val movie = response.data?.movies?.firstOrNull()
-                ?: throw IllegalStateException("Movie not found: $id")
-            val details = movie.toDomain()
+            val movie = api.getMovieDetails(id)
+            val people = runCatching { api.getMoviePeople(id) }.getOrNull()
+            val related = runCatching { api.getRelatedMovies(id) }.getOrNull().orEmpty()
+            val translation = loadTranslation(id, language)
+            val details = movie.toDomain(people, related, translation)
             movieCache[cacheKey] = details
             details
         }
@@ -89,55 +85,42 @@ class ImdbRepositoryImpl(
         runCatching {
             if (id.isBlank()) throw IllegalArgumentException("Person id is empty")
 
-            val cacheKey = cacheKey(id, language)
+            val cacheKey = personCacheKey(id)
             if (!forceRefresh) {
                 personCache[cacheKey]?.let { return@runCatching it }
             }
 
-            val response = api.getPersonDetails(requestFactory.personDetails(id, language))
-            response.error.orThrow()
-            val person = response.data?.names?.firstOrNull()
-                ?: throw IllegalStateException("Person not found: $id")
-            val details = person.toDomain()
+            val person = api.getPersonDetails(id)
+            val credits = runCatching { api.getPersonMovies(id) }.getOrNull()
+            val details = person.toDomain(credits)
             personCache[cacheKey] = details
             details
         }
     }
 
-    private suspend fun fetchMovieDetails(
-        ids: List<String>,
+    private suspend fun loadTranslation(
+        id: String,
         language: String
-    ): List<ImdbMovieDetails> = coroutineScope {
-        val semaphore = Semaphore(MAX_CONCURRENT_DETAIL_REQUESTS)
-        val details = ids.map { id ->
-            async(Dispatchers.IO) {
-                semaphore.withPermit {
-                    getMovieDetails(id, language).getOrNull()
-                }
-            }
-        }.awaitAll().filterNotNull()
+    ): TraktTranslationDto? {
+        val languageCode = language.substringBefore('-').trim().lowercase(Locale.ROOT)
+        if (languageCode.isBlank() || languageCode == "en") return null
+        val region = language.substringAfter('-', "").trim().lowercase(Locale.ROOT)
 
-        if (details.isEmpty()) {
-            throw IllegalStateException("Could not load movie details for ${ids.size} movie ids")
-        }
-        details
-    }
+        val translations = runCatching { api.getMovieTranslations(id, languageCode) }
+            .getOrNull()
+            .orEmpty()
 
-    private fun cacheKey(id: String, language: String): String =
-        "$id|${language.lowercase()}"
-
-    private fun ImdbApiErrorDto?.orThrow() {
-        if (this != null) {
-            throw ImdbApiException(code, message ?: "MyApiFilms API error")
+        return translations.firstOrNull {
+            it.language.equals(languageCode, ignoreCase = true) &&
+                region.isNotBlank() &&
+                it.country.equals(region, ignoreCase = true)
+        } ?: translations.firstOrNull {
+            it.language.equals(languageCode, ignoreCase = true)
         }
     }
 
-    private companion object {
-        const val MAX_CONCURRENT_DETAIL_REQUESTS = 6
-    }
+    private fun movieCacheKey(id: String, language: String): String =
+        "${id.lowercase()}|${language.trim().lowercase()}"
+
+    private fun personCacheKey(id: String): String = id.lowercase()
 }
-
-class ImdbApiException(
-    val code: Int?,
-    override val message: String
-) : Exception(message)

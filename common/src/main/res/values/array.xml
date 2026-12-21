@@ -2,20 +2,20 @@
 
 <resources>
     <string-array name="searchWebsiteName">
-        <item>@string/Imdb</item>
+        <item>@string/Trakt</item>
         <item>@string/TheMovieDatabase</item>
     </string-array>
     <string-array name="searchWebsiteValue">
-        <item>@string/Imdb</item>
+        <item>@string/Trakt</item>
         <item>@string/Tmdb</item>
     </string-array>
 
     <string-array name="HomePageName">
-        <item>@string/ThisWeek</item>
-        <item>@string/NowPlaying</item>
-        <item>@string/ComingSoon</item>
-        <item>@string/Top</item>
-        <item>@string/Bottom</item>
+        <item>@string/ImdbTrending</item>
+        <item>@string/ImdbBoxOffice</item>
+        <item>@string/ImdbAnticipated</item>
+        <item>@string/Popular</item>
+        <item>@string/ImdbMostWatched</item>
         <item>@string/NowPlaying</item>
         <item>@string/UpComing</item>
         <item>@string/Popular</item>

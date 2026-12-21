@@ -8,6 +8,13 @@ import androidx.core.text.HtmlCompat
 
 object StringFormat {
 
+    fun formatRating(value: Double?, fallback: String = "", maxDecimals: Int = 2): String {
+        if (value == null || value.isNaN() || value.isInfinite()) return fallback
+        return String.format(java.util.Locale.US, "%.${maxDecimals}f", value)
+            .trimEnd('0')
+            .trimEnd('.')
+    }
+
     fun convertPointDate(date:String):String
     {
         Log.e("Tarih",date)

@@ -1,5 +1,7 @@
 package mg.com.filmmetre.domain.model
 
+import mg.com.filmmetre.util.functions.StringFormat
+
 data class ImdbMovieSummary(
     val id: String?,
     val title: String?,
@@ -9,7 +11,7 @@ data class ImdbMovieSummary(
     val year: Int?
 ) {
     val formattedRating: String
-        get() = rating?.let { if (it % 1.0 == 0.0) it.toInt().toString() else it.toString() } ?: "0"
+        get() = StringFormat.formatRating(rating, fallback = "0")
 }
 
 data class ImdbPersonRef(
@@ -36,6 +38,7 @@ data class ImdbTrailer(
 
 data class ImdbMovieDetails(
     val id: String?,
+    val imdbId: String? = null,
     val title: String?,
     val originalTitle: String?,
     val year: Int?,
@@ -62,7 +65,7 @@ data class ImdbMovieDetails(
     val formattedYear: String get() = year?.toString() ?: ""
     val formattedRuntime: String get() = runtimeMinutes?.toString() ?: ""
     val formattedRating: String
-        get() = rating?.let { if (it % 1.0 == 0.0) it.toInt().toString() else it.toString() } ?: ""
+        get() = StringFormat.formatRating(rating)
     val formattedMetascore: String get() = metascore?.toString() ?: ""
     val formattedVotes: String get() = votes?.toString() ?: ""
 }

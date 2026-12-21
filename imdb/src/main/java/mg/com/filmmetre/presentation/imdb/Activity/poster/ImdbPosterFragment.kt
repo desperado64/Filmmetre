@@ -5,19 +5,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
-import mg.com.filmmetre.imdb.R
 import mg.com.filmmetre.adapter.PosterListAdapter
 import mg.com.filmmetre.adapter.functions.InitializedRecycler
 import mg.com.filmmetre.adapter.functions.RecyclerItemClickListener
+import mg.com.filmmetre.imdb.R
 import mg.com.filmmetre.imdb.databinding.ImdbPosterFragmentBinding
 import mg.com.filmmetre.presentation.imdb.Activity.ImdbDetailsLeftActivity
 import mg.com.filmmetre.util.functions.ConstVariable
-import mg.com.filmmetre.util.functions.SharedMethods
 import mg.com.filmmetre.util.functions.SharedPreferences
 
 class ImdbPosterFragment : Fragment() {
@@ -60,11 +58,7 @@ class ImdbPosterFragment : Fragment() {
             mDataList
         )
 
-        if (position !in 0..2) {
-            Toast.makeText(requireContext(), R.string.imdb_unavailable_message, Toast.LENGTH_LONG).show()
-        } else {
-            loadList(position, mDataList)
-        }
+        loadList(position, mDataList)
 
         binding.swipeRefreshLayout.setOnRefreshListener {
             binding.pgLoading.visibility = View.VISIBLE
@@ -87,8 +81,6 @@ class ImdbPosterFragment : Fragment() {
                         val intent = Intent(requireActivity(), ImdbDetailsLeftActivity::class.java)
                         intent.putExtras(bundle)
                         requireActivity().startActivity(intent)
-
-                        // Ads disabled: SharedMethods.showInterstitialAd(requireActivity())
                     }
 
                     override fun onLongItemClick(view: View, position: Int) {}
@@ -122,10 +114,6 @@ class ImdbPosterFragment : Fragment() {
     }
 
     private fun loadList(position: Int, mDataList: RecyclerView) {
-        if (position !in 0..2) {
-            Toast.makeText(requireContext(), R.string.imdb_unavailable_message, Toast.LENGTH_LONG).show()
-            return
-        }
         mDataList.visibility = View.GONE
         val lang = SharedPreferences().getImdbLanguage(requireContext())
         viewModel.loadPosters(position, lang)

@@ -29,7 +29,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val imdbLangListPreference: ListPreference? = preferenceManager.findPreference<ListPreference>(getString(R.string.key_imdb))
         setListEntries(imdbLangListPreference,readRawFile(R.raw.imdb_name))
         setListEntrieValues(imdbLangListPreference,readRawFile(R.raw.imdb_value))
-        setListSummary(imdbLangListPreference,getString(R.string.imdb_list_selected));
+        setListSummary(imdbLangListPreference,getString(R.string.trakt_detail_language_selected));
         imdbLangListPreferenceSetOnClick(imdbLangListPreference)
 
         val tmdbLangListPreference: ListPreference? = preferenceManager.findPreference<ListPreference>(getString(R.string.key_tmdb))
@@ -69,7 +69,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
                     editor.putString(ConstVariable.PREF_IMDB_LANGUAGE,newValue.toString())
                     editor.apply()
                     it.value = newValue.toString()
-                    setListSummary(it,getString(R.string.imdb_list_selected))
+                    setListSummary(it,getString(R.string.trakt_detail_language_selected))
 
                     false
                 }
@@ -98,11 +98,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private fun setHomepageListEntries(): Array<String> {
         val arrayList = arrayListOf<String>()
 
-        arrayList.add(getString(R.string.Imdb) + " " + getString(R.string.ThisWeek))
-        arrayList.add(getString(R.string.Imdb) + " " + getString(R.string.NowPlaying))
-        arrayList.add(getString(R.string.Imdb) + " " + getString(R.string.ComingSoon))
-        arrayList.add(getString(R.string.Imdb) + " " + getString(R.string.Top))
-        arrayList.add(getString(R.string.Imdb) + " " + getString(R.string.Bottom))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbTrending))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbBoxOffice))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbAnticipated))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.Popular))
+        arrayList.add(getString(R.string.Trakt) + " " + getString(R.string.ImdbMostWatched))
 
         arrayList.add(getString(R.string.Tmdb) + " " + getString(R.string.NowPlaying))
         arrayList.add(getString(R.string.Tmdb) + " " + getString(R.string.UpComing))

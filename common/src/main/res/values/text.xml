@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ThisWeek">This Week</string>
+    <string name="ImdbTrending">Trending</string>
+    <string name="ImdbBoxOffice">Box Office</string>
+    <string name="ImdbAnticipated">Anticipated</string>
+    <string name="ImdbMostWatched">Most Watched</string>
+    <string name="Trakt">Trakt</string>
     <string name="LastWeek">Last Week</string>
     <string name="NextWeek">Next Week</string>
     <string name="TwoWeekLater">Two Weeks Later</string>

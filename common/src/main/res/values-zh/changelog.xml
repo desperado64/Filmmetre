@@ -7,8 +7,9 @@
     <string name="changelog_1">该应用程序还添加了中文和土耳其语。</string>
 
     <string name="licence_1">Icons8.com was used for the website icons.</string>
-    <string name="licence_2">MyApiFilms was used for IMDb data.</string>
+    <string name="licence_2">Trakt was used for movie metadata, ratings and images.</string>
     <string name="licence_3">The TMDB API was used for movie data and images.</string>
     <string name="licence_4">Retrofit 3.0.0 and Gson converter were used.</string>
     <string name="licence_5">Glide 5.0.10 was used.</string>
+    <string name="trakt_attribution">Filmmetre uses Trakt but is not endorsed or certified by Trakt.</string>
 </resources>

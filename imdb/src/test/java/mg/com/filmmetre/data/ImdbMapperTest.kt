@@ -2,13 +2,15 @@ package mg.com.filmmetre.data
 
 import com.google.gson.Gson
 import mg.com.filmmetre.data.mapper.toDomain
-import mg.com.filmmetre.data.remote.dto.ComingSoonResponseDto
-import mg.com.filmmetre.data.remote.dto.InTheatersResponseDto
-import mg.com.filmmetre.data.remote.dto.MovieDetailsResponseDto
-import mg.com.filmmetre.data.remote.dto.PersonResponseDto
+import mg.com.filmmetre.data.mapper.toSummary
+import mg.com.filmmetre.data.remote.dto.TraktPeopleDto
+import mg.com.filmmetre.data.remote.dto.TraktMovieDto
+import mg.com.filmmetre.data.remote.dto.TraktPersonDto
+import mg.com.filmmetre.data.remote.dto.TraktPersonMoviesDto
+import mg.com.filmmetre.data.remote.dto.TraktTrendingDto
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -17,163 +19,184 @@ class ImdbMapperTest {
     private val gson = Gson()
 
     @Test
-    fun `parses actual movie details response and maps actors and refs`() {
-        val dto = gson.fromJson(MOVIE_DETAILS_JSON, MovieDetailsResponseDto::class.java)
-        val movie = dto.data?.movies?.firstOrNull()?.toDomain()
+    fun `maps trakt movie summary and normalizes image url`() {
+        val wrapper = gson.fromJson(TRENDING_JSON, TraktTrendingDto::class.java)
+        val movie = wrapper.movie!!.toSummary()
 
-        assertNotNull(movie)
-        movie!!
-        assertEquals("tt1375666", movie.id)
-        assertEquals("Inception", movie.title)
+        assertEquals("12601", movie.id)
+        assertEquals("TRON: Legacy", movie.title)
         assertEquals(2010, movie.year)
-        assertEquals(148, movie.runtimeMinutes)
-        assertEquals(8.8, movie.rating ?: 0.0, 0.001)
-        assertEquals(74, movie.metascore)
-        assertEquals(2700000, movie.votes)
-        assertEquals("PG-13", movie.rated)
-        assertEquals("20100716", movie.releaseDate)
-        assertEquals("https://example.com/inception.jpg", movie.posterUrl)
-        assertEquals(listOf("United Kingdom", "United States"), movie.countries)
-        assertEquals(listOf("English"), movie.languages)
-        assertEquals(listOf("Adventure"), movie.genres)
-
-        val actor = movie.actors.first()
-        assertEquals("nm0000138", actor.id)
-        assertEquals("Leonardo DiCaprio", actor.name)
-        assertEquals("Cobb", actor.character)
-        assertEquals("https://example.com/leo.jpg", actor.photoUrl)
-        assertTrue(actor.isMain)
-
-        assertEquals("nm0634240", movie.directors.first().id)
-        assertEquals("Christopher Nolan", movie.directors.first().name)
-        assertEquals("tt0816692", movie.similarMovies.first().id)
-        assertEquals("Interstellar", movie.similarMovies.first().name)
+        assertEquals("17.12.2010", movie.releaseDate)
+        assertEquals("https://walter-r2.trakt.tv/poster.webp", movie.posterUrl)
+        assertEquals(7.335, movie.rating ?: 0.0, 0.001)
+        assertEquals("7.34", movie.formattedRating)
     }
 
     @Test
-    fun `parses person response with bornDeath and filmography sections`() {
-        val dto = gson.fromJson(PERSON_JSON, PersonResponseDto::class.java)
-        val person = dto.data?.names?.firstOrNull()?.toDomain()
+    fun `maps trakt movie details with people and related movies`() {
+        val movie = gson.fromJson(MOVIE_JSON, TraktMovieDto::class.java)
+        val people = gson.fromJson(PEOPLE_JSON, TraktPeopleDto::class.java)
+        val related = gson.fromJson(RELATED_JSON, Array<TraktMovieDto>::class.java).toList()
 
-        assertNotNull(person)
-        person!!
-        assertEquals("nm0000138", person.id)
-        assertEquals("Leonardo DiCaprio", person.name)
-        assertEquals("19741111", person.birthDate)
-        assertEquals("Hollywood, Los Angeles, California, USA", person.placeOfBirth)
-        assertEquals(null, person.deathDate)
-        assertEquals("Actor", person.actorActress)
-        assertEquals("Leonardo_DiCaprio", person.uniqueName)
-        assertEquals(listOf("Leo"), person.nicknames)
-        assertEquals(listOf("Leonardo Di Caprio"), person.alternateNames)
-        assertEquals(1, person.filmographySections.size)
-        assertEquals("Writer", person.filmographySections.first().section)
-        val item = person.filmographySections.first().filmography.first()
-        assertEquals("tt0883073", item.id)
-        assertEquals("Greensburg", item.title)
-        assertEquals("2008", item.year)
+        val details = movie.toDomain(people, related)
+
+        assertEquals("12601", details.id)
+        assertEquals("tt1104001", details.imdbId)
+        assertEquals("TRON: Legacy", details.title)
+        assertEquals("2010", details.formattedYear)
+        assertEquals("17.12.2010", details.releaseDate)
+        assertEquals(125, details.runtimeMinutes)
+        assertEquals(7.9, details.rating ?: 0.0, 0.001)
+        assertEquals(12345, details.votes)
+        assertEquals("PG", details.rated)
+        assertNull(details.metascore)
+        assertEquals("https://www.imdb.com/title/tt1104001/", details.imdbUrl)
+        assertEquals("https://walter-r2.trakt.tv/poster.webp", details.posterUrl)
+        assertEquals(listOf("Adventure", "Science Fiction"), details.genres)
+        assertTrue(details.countries.isNotEmpty())
+        assertTrue(details.languages.isNotEmpty())
+        assertEquals("Overview", details.plot)
+
+        val director = details.directors.first()
+        assertEquals("100", director.id)
+        assertEquals("Joseph Kosinski", director.name)
+        assertEquals("Writer Person", details.writers.first().name)
+
+        val actor = details.actors.first()
+        assertEquals("200", actor.id)
+        assertEquals("Jeff Bridges", actor.name)
+        assertEquals("Kevin Flynn, CLU", actor.character)
+        assertEquals("https://walter-r2.trakt.tv/person.webp", actor.photoUrl)
+
+        assertEquals("101", details.similarMovies.first().id)
+        assertEquals("Oblivion", details.similarMovies.first().name)
+        assertEquals("https://youtube.com/watch?v=test", details.trailer?.videoUrl)
     }
 
     @Test
-    fun `parses inTheaters and comingSoon id only responses`() {
-        val inTheaters = gson.fromJson(IN_THEATERS_JSON, InTheatersResponseDto::class.java)
-        val ids = inTheaters.data?.inTheaters?.mapNotNull { it.idIMDB }
-        assertEquals(listOf("tt21357150", "tt42040029"), ids)
+    fun `maps trakt person and filmography sections`() {
+        val person = gson.fromJson(PERSON_JSON, TraktPersonDto::class.java)
+        val credits = gson.fromJson(PERSON_MOVIES_JSON, TraktPersonMoviesDto::class.java)
 
-        val comingSoon = gson.fromJson(COMING_SOON_JSON, ComingSoonResponseDto::class.java)
-        val comingSoonIds = comingSoon.data?.comingSoon
-            ?.flatMap { it.movies.orEmpty() }
-            ?.mapNotNull { it.idIMDB }
-        assertEquals(listOf("tt42040029", "tt21357150"), comingSoonIds)
-        assertFalse(comingSoon.error != null)
+        val details = person.toDomain(credits)
+
+        assertEquals("500", details.id)
+        assertEquals("Jeff Bridges", details.name)
+        assertEquals("19500101", details.birthDate)
+        assertNull(details.deathDate)
+        assertEquals("Actor", details.actorActress)
+        assertEquals("Los Angeles, California, USA", details.placeOfBirth)
+        assertEquals("https://walter-r2.trakt.tv/person.webp", details.photoUrl)
+        assertEquals(listOf("Acting", "Directing"), details.filmographySections.map { it.section })
+
+        val acting = details.filmographySections.first().filmography
+        assertEquals("12601", acting.first().id)
+        assertEquals("TRON: Legacy", acting.first().title)
+        assertEquals("2010", acting.first().year)
+
+        val directing = details.filmographySections[1].filmography
+        assertEquals("12601", directing.first().id)
     }
 
     private companion object {
-        const val MOVIE_DETAILS_JSON = """
+        const val TRENDING_JSON = """
             {
-              "data": {
-                "movies": [{
-                  "year": 2010,
-                  "releaseDate": "20100716",
-                  "runtime": 148,
-                  "countries": ["United Kingdom", "United States"],
-                  "languages": ["English"],
-                  "genres": ["Adventure"],
-                  "plot": "Plot",
-                  "simplePlot": "Simple plot",
-                  "actors": [{
-                    "character": "Cobb",
-                    "urlCharacter": "https://example.com/character",
-                    "main": true,
-                    "idIMDB": "nm0000138",
-                    "name": "Leonardo DiCaprio",
-                    "urlIMDB": "https://example.com/leo",
-                    "urlPhoto": "https://example.com/leo.jpg"
-                  }],
-                  "rating": 8.8,
-                  "metascore": 74,
-                  "rated": "PG-13",
-                  "votes": 2700000,
-                  "type": "movie",
-                  "directors": [{"id": "nm0634240", "name": "Christopher Nolan"}],
-                  "writers": [{"id": "nm0634240", "name": "Christopher Nolan"}],
-                  "similarMovies": [{"id": "tt0816692", "name": "Interstellar"}],
-                  "idIMDB": "tt1375666",
-                  "title": "Inception",
-                  "urlIMDB": "https://example.com/imdb",
-                  "urlPoster": "https://example.com/inception.jpg"
+              "watchers": 100,
+              "movie": {
+                "title": "TRON: Legacy",
+                "year": 2010,
+                "ids": {"trakt": 12601, "slug": "tron-legacy-2010", "imdb": "tt1104001", "tmdb": 20526},
+                "images": {"poster": ["walter-r2.trakt.tv/poster.webp"]},
+                "released": "2010-12-17",
+                "rating": 7.335591793060303,
+                "votes": 12345
+              }
+            }
+        """
+
+        const val MOVIE_JSON = """
+            {
+              "title": "TRON: Legacy",
+              "year": 2010,
+              "ids": {"trakt": 12601, "slug": "tron-legacy-2010", "imdb": "tt1104001", "tmdb": 20526},
+              "images": {"poster": ["walter-r2.trakt.tv/poster.webp"]},
+              "overview": "Overview",
+              "released": "2010-12-17",
+              "runtime": 125,
+              "country": "us",
+              "languages": ["en"],
+              "genres": ["adventure", "science-fiction"],
+              "certification": "PG",
+              "original_title": "TRON: Legacy",
+              "rating": 7.9,
+              "votes": 12345,
+              "trailer": "https://youtube.com/watch?v=test"
+            }
+        """
+
+        const val PEOPLE_JSON = """
+            {
+              "cast": [{
+                "characters": ["Kevin Flynn", "CLU"],
+                "person": {
+                  "name": "Jeff Bridges",
+                  "ids": {"trakt": 200, "slug": "jeff-bridges", "imdb": "nm0000313"},
+                  "images": {"poster": ["walter-r2.trakt.tv/person.webp"]}
+                }
+              }],
+              "crew": {
+                "directing": [{
+                  "jobs": ["Director"],
+                  "person": {"name": "Joseph Kosinski", "ids": {"trakt": 100, "slug": "joseph-kosinski", "imdb": "nm2676052"}}
+                }],
+                "writing": [{
+                  "jobs": ["Writer"],
+                  "person": {"name": "Writer Person", "ids": {"trakt": 102, "slug": "writer-person", "imdb": "nm0000002"}}
                 }]
               }
             }
+        """
+
+        const val RELATED_JSON = """
+            [{
+              "title": "Oblivion",
+              "year": 2013,
+              "ids": {"trakt": 101, "slug": "oblivion-2013", "imdb": "tt1483013"}
+            }]
         """
 
         const val PERSON_JSON = """
             {
-              "data": {
-                "names": [{
-                  "birthName": "Leonardo Wilhelm DiCaprio",
-                  "height": "6' (1.83 m)",
-                  "bio": "Bio",
-                  "nicknames": ["Leo"],
-                  "starSign": "Scorpio",
-                  "actorActress": "Actor",
-                  "bornDeath": {
-                    "placeOfBirth": "Hollywood, Los Angeles, California, USA",
-                    "birthdate": "19741111"
-                  },
-                  "filmographies": [{
-                    "section": "Writer",
-                    "filmography": [{
-                      "year": "2008",
-                      "IMDBId": "tt0883073",
-                      "title": "Greensburg"
-                    }]
-                  }],
-                  "alternateNames": ["Leonardo Di Caprio"],
-                  "trivia": ["Trivia"],
-                  "idIMDB": "nm0000138",
-                  "name": "Leonardo DiCaprio",
-                  "urlIMDB": "https://example.com/leo",
-                  "urlPhoto": "https://example.com/leo.jpg",
-                  "uniqueName": "Leonardo_DiCaprio"
+              "name": "Jeff Bridges",
+              "ids": {"trakt": 500, "slug": "jeff-bridges", "imdb": "nm0000313"},
+              "images": {"poster": ["walter-r2.trakt.tv/person.webp"]},
+              "biography": "Bio",
+              "birthday": "1950-01-01",
+              "death": null,
+              "place_of_birth": "Los Angeles, California, USA",
+              "known_for_department": "Actor"
+            }
+        """
+
+        const val PERSON_MOVIES_JSON = """
+            {
+              "cast": [{
+                "characters": ["Kevin Flynn"],
+                "movie": {
+                  "title": "TRON: Legacy",
+                  "year": 2010,
+                  "ids": {"trakt": 12601, "slug": "tron-legacy-2010", "imdb": "tt1104001"}
+                }
+              }],
+              "crew": {
+                "directing": [{
+                  "jobs": ["Director"],
+                  "movie": {
+                    "title": "TRON: Legacy",
+                    "year": 2010,
+                    "ids": {"trakt": 12601, "slug": "tron-legacy-2010", "imdb": "tt1104001"}
+                  }
                 }]
-              }
-            }
-        """
-
-        const val IN_THEATERS_JSON = """
-            {
-              "data": {"inTheaters": [{"idIMDB": "tt21357150"}, {"idIMDB": "tt42040029"}]}
-            }
-        """
-
-        const val COMING_SOON_JSON = """
-            {
-              "data": {
-                "comingSoon": [
-                  {"date": "20261222", "movies": [{"idIMDB": "tt42040029"}]},
-                  {"date": "20261223", "movies": [{"idIMDB": "tt21357150"}]}
-                ]
               }
             }
         """

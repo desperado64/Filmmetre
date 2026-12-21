@@ -20,6 +20,7 @@ import mg.com.filmmetre.domain.model.TmdbImageUrl
 // Ads disabled: import mg.com.filmmetre.util.firebase.AdmobClass
 import mg.com.filmmetre.util.functions.ConstVariable
 import mg.com.filmmetre.util.functions.SharedPreferences
+import mg.com.filmmetre.util.functions.StringFormat
 import mg.com.filmmetre.util.glide.DownloadImageSetRoundedCorners
 import mg.com.filmmetre.util.joda.DateTimeFunc
 import java.text.NumberFormat
@@ -46,6 +47,8 @@ class RatingFragment : Fragment() {
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+    private var requestedTmdbFindId: String? = null
+    private var requestedImdbId: String? = null
 
 
     override fun onCreateView(
@@ -65,10 +68,9 @@ class RatingFragment : Fragment() {
 
         val ratingInfo = binding.include.ratingInfo
 
-        ratingInfo.lblImdbRating.text = getString(R.string.Imdb) + " " + getString(R.string.Rating)
-        ratingInfo.lblImdbMetascore.text = getString(R.string.Imdb) + " " + getString(R.string.Metascore)
-        ratingInfo.lblImdbRated.text = getString(R.string.Imdb) + " " + getString(R.string.Rated)
-        ratingInfo.lblImdbVotes.text = getString(R.string.Imdb) + " " + getString(R.string.Votes)
+        ratingInfo.lblImdbRating.text = getString(R.string.Trakt) + " " + getString(R.string.Rating)
+        ratingInfo.lblImdbRated.text = getString(R.string.Trakt) + " " + getString(R.string.Rated)
+        ratingInfo.lblImdbVotes.text = getString(R.string.Trakt) + " " + getString(R.string.Votes)
 
         ratingInfo.lblTmdbPopularity.text = getString(R.string.Tmdb) + " " + getString(R.string.Popularity)
         ratingInfo.lblTmdbVoteAverage.text = getString(R.string.Tmdb) + " " + getString(R.string.Rating)
@@ -92,13 +94,15 @@ class RatingFragment : Fragment() {
     }
 
     private fun loadRating() {
+        requestedTmdbFindId = null
+        requestedImdbId = null
 
         val id:String = arguments?.getString(ConstVariable.ID) ?: "0"
         val type:String = arguments?.getString(ConstVariable.TYPE) ?: ""
 
         when(type)
         {
-            getString(R.string.Imdb) -> {
+            getString(R.string.Trakt), getString(R.string.Imdb) -> {
                 viewModel.parseImdbDetails(
                     id,
                     SharedPreferences().getImdbLanguage(requireContext())
@@ -148,11 +152,9 @@ class RatingFragment : Fragment() {
 
         viewModel.isLoading.observe(viewLifecycleOwner, Observer { it ->
             it?.let {
+                binding.pgLoading.visibility = if (it) View.VISIBLE else View.GONE
                 if (it) {
                     include.visibility = View.GONE
-                    binding.pgLoading.visibility = View.GONE
-                } else {
-                    binding.pgLoading.visibility = View.GONE
                 }
             }
         })
@@ -162,7 +164,7 @@ class RatingFragment : Fragment() {
         val type:String = arguments?.getString(ConstVariable.TYPE) ?: ""
         when(type)
         {
-            getString(R.string.Imdb) -> LoadToalboxOnImdb()
+            getString(R.string.Trakt), getString(R.string.Imdb) -> LoadToalboxOnImdb()
             getString(R.string.Tmdb) -> LoadToalboxOnTmdb()
         }
 
@@ -187,20 +189,23 @@ class RatingFragment : Fragment() {
                 movieDetailTitle2.tvDownPosterDesc.text = details.runtime?.toString().orEmpty() + " "+ getString(R.string.Minute).lowercase()
 
                 ratingInfo.tvTmdbPopularity.text = numberFormat.format(details.popularity)
-                ratingInfo.tvTmdbVoteAverage.text = details.voteAverage?.toString() ?: ""
+                ratingInfo.tvTmdbVoteAverage.text = StringFormat.formatRating(details.voteAverage)
                 ratingInfo.tvTmdbVoteCount.text = numberFormat.format(details.voteCount)
 
                 loadImage(TmdbImageUrl.build(details.posterPath))
 
-                viewModel.parseImdbDetails(
-                    details.imdbId ?: "", SharedPreferences().getImdbLanguage(
-                        requireContext()
+                val imdbId = details.imdbId
+                if (!imdbId.isNullOrBlank() && requestedImdbId != imdbId) {
+                    requestedImdbId = imdbId
+                    viewModel.parseImdbDetails(
+                        imdbId,
+                        SharedPreferences().getImdbLanguage(requireContext()),
+                        secondary = true
                     )
-                )
+                }
             }
 
             it.imdbDetails?.let { details ->
-                ratingInfo.tvImdbMetascore.text = details.formattedMetascore
                 ratingInfo.tvImdbRated.text = details.rated ?: ""
                 ratingInfo.tvImdbRating.text = details.formattedRating
                 ratingInfo.tvImdbVotes.text = details.formattedVotes
@@ -222,23 +227,27 @@ class RatingFragment : Fragment() {
                 movieDetailTitle2.tvUpPosterDesc.text = details.formattedYear
                 movieDetailTitle2.tvDownPosterDesc.text = details.formattedRuntime
 
-                ratingInfo.tvImdbMetascore.text = details.formattedMetascore
                 ratingInfo.tvImdbRated.text = details.rated ?: ""
                 ratingInfo.tvImdbRating.text = details.formattedRating
                 ratingInfo.tvImdbVotes.text = details.formattedVotes
 
                 loadImage(details.posterUrl ?: "")
 
-                viewModel.parseTmdbFindDetails(
-                    details.id ?: "0",
-                    SharedPreferences().getTmdbLanguage(requireContext())
-                )
+                details.imdbId?.takeIf { it.isNotBlank() }?.let { imdbId ->
+                    if (requestedTmdbFindId != imdbId) {
+                        requestedTmdbFindId = imdbId
+                        viewModel.parseTmdbFindDetails(
+                            imdbId,
+                            SharedPreferences().getTmdbLanguage(requireContext())
+                        )
+                    }
+                }
             }
 
             it.tmdbFind?.movieResults?.let { results ->
                 if (results.isNotEmpty()) {
                     ratingInfo.tvTmdbPopularity.text = numberFormat.format(results.first().popularity)
-                    ratingInfo.tvTmdbVoteAverage.text = results.first().voteAverage.toString()
+                    ratingInfo.tvTmdbVoteAverage.text = StringFormat.formatRating(results.first().voteAverage)
                     ratingInfo.tvTmdbVoteCount.text = numberFormat.format(results.first().voteCount)
                 }
             }

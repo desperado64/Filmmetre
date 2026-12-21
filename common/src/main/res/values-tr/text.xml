@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ThisWeek">Bu Hafta</string>
+    <string name="ImdbTrending">Trendler</string>
+    <string name="ImdbBoxOffice">Gişe</string>
+    <string name="ImdbAnticipated">Merakla Beklenenler</string>
+    <string name="ImdbMostWatched">En Çok İzlenenler</string>
+    <string name="Trakt">Trakt</string>
     <string name="LastWeek">Geçen Hafta</string>
     <string name="NextWeek">Gelecek Hafta</string>
     <string name="TwoWeekLater">İki Hafta Sonra</string>

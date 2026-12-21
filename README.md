@@ -8,7 +8,7 @@ Proje kökünde `secrets.properties.example` dosyasını `secrets.properties` ol
 
 ```properties
 TMDB_API_KEY=...
-IMDB_API_KEY=...
+TRAKT_CLIENT_ID=...
 ADMOB_APP_ID=ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy
 ADMOB_INTERSTITIAL_ID=ca-app-pub-xxxxxxxxxxxxxxxx/yyyyyyyyyy
 ADMOB_BANNER_ID=ca-app-pub-xxxxxxxxxxxxxxxx/yyyyyyyyyy
@@ -31,7 +31,7 @@ Proje feature modüllerine ayrılmıştır:
 - `:app` — application shell, MainActivity, drawer/navigation, Settings/About/Rating, app DI ve manifest
 - `:common` — ortak modeller, adapter'lar, ortak layout/string/drawable/dimens, glide/joda/util
 - `:ads` — opsiyonel AdMob/consent altyapısı; şu an `:app` tarafından bağlanmıyor, APK'ya girmiyor
-- `:imdb` — IMDb data/domain/presentation katmanları, IMDb layout/raw/xml kaynakları ve IMDb ServiceLocator
+- `:imdb` — Trakt API tabanlı IMDb bölümü (liste, arama, film/kişi detayları), IMDb layout/raw/xml kaynakları ve IMDb ServiceLocator
 - `:tmdb` — TMDb data/domain/presentation katmanları, TMDb layout kaynakları ve TMDb ServiceLocator
 
 Bağımlılık yönü: `:app -> :imdb, :tmdb, :common`; `:imdb -> :common`; `:tmdb -> :common`.
@@ -49,9 +49,9 @@ IMDb ve TMDb akışları katmanlı mimariyle (data / domain / presentation) çal
 
 Eski RxJava tabanlı ağ çağrıları kaldırılmış; hem IMDb hem TMDb akışları coroutines kullanır.
 
-Not: MyApiFilms API'si `Top`, `Bottom` ve `Search` bölümleri için artık veri/izin vermediğinden bu girişler
-uygulamada bilgilendirme mesajıyla pasifleştirilmiştir. `In Theaters` ve `Coming Soon` yanıtları yalnızca
-film ID'leri döndürdüğü için detaylar `idIMDB` endpoint'iyle önbelleklenerek tamamlanır.
+Trakt bölümünün veri kaynağı Trakt API'sidir. Trakt listeleri (Trending, Box Office, Anticipated, Popular, Most Watched), arama, film detayı, oyuncu/ekip ve benzer filmler Trakt üzerinden gelir; puanlar Trakt puanıdır. `TRAKT_CLIENT_ID`, `secrets.properties` içine eklenmelidir. Trakt dil ayarı yalnızca film detayındaki başlık ve özeti çevirir; liste ve arama sonuçları Trakt'ın varsayılan dilinde kalır.
+
+Trakt atfı: “Filmmetre uses Trakt but is not endorsed or certified by Trakt.”
 
 ## Reklamlar
 

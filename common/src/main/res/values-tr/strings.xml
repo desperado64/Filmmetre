@@ -27,9 +27,9 @@
     <string name="title_activity_tmdb_catalog">Tmdb Film Kataloğu</string>
     <string name="title_activity_tmdb_details">Tmdb Film Detayları</string>
     <string name="title_activity_tmdb_person_details">Tmdb Kişi Bilgileri</string>
-    <string name="title_activity_imdb_catalog">Imdb Film Kataloğu</string>
-    <string name="title_activity_imdb_details">Imdb Film Detayları</string>
-    <string name="title_activity_imdb_person_details">Imdb Kişi Bilgileri</string>
+    <string name="title_activity_imdb_catalog">Trakt Film Kataloğu</string>
+    <string name="title_activity_imdb_details">Trakt Film Detayları</string>
+    <string name="title_activity_imdb_person_details">Trakt Kişi Bilgileri</string>
     <string name="title_activity_ratings">@string/Ratings</string>
     <string name="title_activity_main">@string/app_name</string>
     <!-- Preference Titles -->
@@ -59,5 +59,4 @@
     <string name="chinese">Çince</string>
     <string name="turkish">Türkçe</string>
 
-    <string name="imdb_unavailable_message">Bu IMDb bölümü, MyApiFilms bu veriyi artık sağlamadığı için geçici olarak kullanılamıyor.</string>
 </resources>

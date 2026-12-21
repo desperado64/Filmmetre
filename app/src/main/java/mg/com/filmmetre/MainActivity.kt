@@ -16,6 +16,7 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import mg.com.filmmetre.presentation.imdb.Activity.poster.ImdbPosterFragment
+import mg.com.filmmetre.presentation.imdb.ImdbSearchFragment.ImdbSearchFragment
 import mg.com.filmmetre.presentation.mutual.Activity.AboutActivity
 import mg.com.filmmetre.presentation.prefences.SettingsActivity
 import mg.com.filmmetre.presentation.tmdb.Activity.poster.TmdbPosterFragment
@@ -124,7 +125,7 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                 getHomePage()
             }
             R.id.nav_imdb_this_week -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.ThisWeek)
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbTrending)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
@@ -132,7 +133,7 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                 )
             }
             R.id.nav_imdb_now_playing -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.NowPlaying)
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbBoxOffice)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
@@ -140,15 +141,28 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                 )
             }
             R.id.nav_imdb_coming_soon -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.ComingSoon)
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbAnticipated)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
                     ImdbPosterFragment.newInstance(2)
                 )
             }
-            R.id.nav_imdb_top, R.id.nav_imdb_bottom -> {
-                showImdbUnavailableMessage()
+            R.id.nav_imdb_top -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.Popular)
+                SpecialFragmentMethods.replaceFragment(
+                    supportFragmentManager,
+                    R.id.mainfragment,
+                    ImdbPosterFragment.newInstance(3)
+                )
+            }
+            R.id.nav_imdb_bottom -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.ImdbMostWatched)
+                SpecialFragmentMethods.replaceFragment(
+                    supportFragmentManager,
+                    R.id.mainfragment,
+                    ImdbPosterFragment.newInstance(4)
+                )
             }
             R.id.nav_tmdb_now_playing -> {
                 supportActionBar?.title = "Tmdb " + getString(R.string.NowPlaying)
@@ -228,8 +242,14 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
 
                 val sharedPrefences = SharedPreferences().getSearchWbsite(this@MainActivity)
 
-                if (sharedPrefences.equals("Imdb")) {
-                    showImdbUnavailableMessage()
+                if (sharedPrefences.equals("Trakt") || sharedPrefences.equals("Imdb")) {
+                    supportActionBar?.title =
+                        getString(R.string.Trakt) + " " + getString(R.string.action_search)
+                    SpecialFragmentMethods.replaceFragment(
+                        supportFragmentManager, R.id.mainfragment, ImdbSearchFragment.newInstance(
+                            text
+                        )
+                    )
                 } else {
                     supportActionBar?.title =
                         getString(R.string.Tmdb) + " " + getString(R.string.action_search)
@@ -253,10 +273,6 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
 
         return false
 
-    }
-
-    private fun showImdbUnavailableMessage() {
-        Toast.makeText(this, R.string.imdb_unavailable_message, Toast.LENGTH_LONG).show()
     }
 
     override fun onStart() {

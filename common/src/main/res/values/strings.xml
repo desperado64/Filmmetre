@@ -26,9 +26,9 @@
     <string name="title_activity_tmdb_catalog">Tmdb Movie Catalog</string>
     <string name="title_activity_tmdb_details">Tmdb Movie Details</string>
     <string name="title_activity_tmdb_person_details">Tmdb Person Informations</string>
-    <string name="title_activity_imdb_catalog">Imdb Movie Catalog</string>
-    <string name="title_activity_imdb_details">Imdb Movie Details</string>
-    <string name="title_activity_imdb_person_details">Imdb Person Informations</string>
+    <string name="title_activity_imdb_catalog">Trakt Movie Catalog</string>
+    <string name="title_activity_imdb_details">Trakt Movie Details</string>
+    <string name="title_activity_imdb_person_details">Trakt Person Informations</string>
     <string name="title_activity_ratings">@string/Ratings</string>
     <string name="title_activity_main">@string/app_name</string>
     <!-- Preference Titles -->
@@ -58,6 +58,5 @@
     <string name="chinese">Chinese</string>
     <string name="turkish">Turkish</string>
 
-    <string name="imdb_unavailable_message">This IMDb section is temporarily unavailable because MyApiFilms no longer provides this data.</string>
 
 </resources>
