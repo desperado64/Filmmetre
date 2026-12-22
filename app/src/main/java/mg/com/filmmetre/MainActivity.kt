@@ -68,21 +68,11 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
             this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close
         )
         drawer.addDrawerListener(toggle)
-        drawer.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
-            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
-                EdgeToEdge.setLightStatusBarIcons(this@MainActivity, slideOffset > 0f)
-                super.onDrawerSlide(drawerView, slideOffset)
-            }
-
-            override fun onDrawerClosed(drawerView: View) {
-                EdgeToEdge.setLightStatusBarIcons(this@MainActivity, false)
-                super.onDrawerClosed(drawerView)
-            }
-        })
         toggle.syncState()
 
         val navigationView = findViewById<View>(R.id.nav_view) as NavigationView
-        EdgeToEdge.applyVerticalInsets(navigationView)
+        EdgeToEdge.applyBottomInset(navigationView)
+        EdgeToEdge.applyHeaderTopInset(navigationView.getHeaderView(0))
         navigationView.setNavigationItemSelectedListener(this)
 //        navigationView.menu.clear()
 //        navigationView.inflateMenu(R.menu.main2)

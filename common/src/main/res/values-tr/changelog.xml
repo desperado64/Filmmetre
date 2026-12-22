@@ -1,25 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE resources [
-    <!ENTITY source "Go Source">
-    ]>
 <resources>
-    <string name="changelog_0">Hatalar düzeltildi.</string>
-    <string name="changelog_1">Uygulamaya Çince ve Türkçe dilleri de eklendi.</string>
+    <string name="changelog_not_released">Yayınlanmadı</string>
+    <string name="changelog_before_date">%1$s öncesi</string>
+    <string name="changelog_before_050_title">0.5.0 Beta ve öncesi — 11.07.2016 öncesi</string>
 
-    <string name="licence_1">Web sitesi simgeleri için Icons8.com kullanıldı.</string>
-    <string name="licence_2">Film verileri, puanlar ve görseller için Trakt kullanıldı.</string>
-    <string name="licence_3">Film verileri ve görselleri için TMDB API kullanıldı.</string>
-    <string name="licence_4">Retrofit 3.0.0 ve Gson dönüştürücü kullanıldı.</string>
-    <string name="licence_5">Glide 5.0.10 kullanıldı.</string>
-
-    <string name="licence_title_icons8">Icons8</string>
-    <string name="licence_title_trakt">Trakt</string>
-    <string name="licence_title_tmdb">The Movie Database (TMDB)</string>
-    <string name="licence_title_retrofit">Retrofit</string>
-    <string name="licence_title_glide">Glide</string>
-
-    <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
-    <string name="tmdb_website">https://www.themoviedb.org/</string>
-    <string name="tmdb_logo_desc">TMDB</string>
-    <string name="trakt_attribution">Filmmetre uses Trakt but is not endorsed or certified by Trakt.</string>
+    <string name="changelog_110">• Trakt API entegrasyonu eklendi: Trendler, Gişe, Merakla Beklenenler, Popüler, En Çok İzlenenler, arama, film/kişi detayları ve Trakt puanları.\n• Film detaylarında seçilen dil için çeviri desteği eklendi.\n• Reklamlar ve AdMob altyapısı tamamen kaldırıldı.\n• R8/dex optimizasyonu ve kaynak küçültme eklendi.\n• Android 15/16 (API 37) edge-to-edge düzeltmeleri yapıldı.\n• Drawer başlığı, Hakkında, Lisans ve Değişiklikler ekranları yenilendi.\n• MIT lisansı ve isteğe bağlı Buy Me a Coffee desteği eklendi.</string>
+    <string name="changelog_102">• Hatalar düzeltildi.\n• Uygulamaya Çince ve Türkçe dilleri de eklendi.</string>
+    <string name="changelog_101">• İçerik bilgisi yerelleştirildi.</string>
+    <string name="changelog_100_15">• Yeniden Tasarlandı ve Basitleştirildi.</string>
+    <string name="changelog_100_14">Bu sürüm yayınlanmadı.</string>
+    <string name="changelog_061">• Hatalar düzeltildi.</string>
+    <string name="changelog_060">• Rotten Tomatoes websitesi kaldırıldı.\n• IMDb websitesinin özellikleri genişletildi.\n• Hatalar düzeltildi.\n• Modüller ve paketler güncellendi.\n• Bazı sayfaların tasarımı değiştirildi.</string>
+    <string name="changelog_052">• Tasarım hataları düzeltildi.</string>
+    <string name="changelog_051">• Tasarım hataları düzeltildi.</string>
+    <string name="changelog_050_and_earlier">• Sinemalar, Metacritic API, harita üzerinde sinema salonları, film kesitleri ve fragmanlar gibi özellikler içeriyordu.</string>
 </resources>

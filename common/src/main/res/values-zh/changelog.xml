@@ -1,23 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE resources [
-    <!ENTITY source "Go Source">
-    ]>
 <resources>
-    <string name="changelog_0">错误得到纠正。</string>
-    <string name="changelog_1">该应用程序还添加了中文和土耳其语。</string>
+    <string name="changelog_not_released">未发布</string>
+    <string name="changelog_before_date">%1$s 之前</string>
+    <string name="changelog_before_050_title">0.5.0 Beta 及更早版本 — 11.07.2016 之前</string>
 
-    <string name="licence_1">Icons8.com was used for the website icons.</string>
-    <string name="licence_2">Trakt was used for movie metadata, ratings and images.</string>
-    <string name="licence_3">The TMDB API was used for movie data and images.</string>
-    <string name="licence_4">Retrofit 3.0.0 and Gson converter were used.</string>
-    <string name="licence_5">Glide 5.0.10 was used.</string>
-    <string name="licence_title_icons8">Icons8</string>
-    <string name="licence_title_trakt">Trakt</string>
-    <string name="licence_title_tmdb">The Movie Database (TMDB)</string>
-    <string name="licence_title_retrofit">Retrofit</string>
-    <string name="licence_title_glide">Glide</string>
-    <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
-    <string name="tmdb_website">https://www.themoviedb.org/</string>
-    <string name="tmdb_logo_desc">TMDB</string>
-    <string name="trakt_attribution">Filmmetre uses Trakt but is not endorsed or certified by Trakt.</string>
+    <string name="changelog_110">• 新增 Trakt API 集成：热门、票房、预期、流行、观看最多、搜索、电影/人物详情和 Trakt 评分。\n• 电影详情中新增所选语言的翻译支持。\n• 广告和 AdMob 基础设施已完全移除。\n• 新增 R8/dex 优化和资源缩减。\n• 应用 Android 15/16 (API 37) edge-to-edge 修复。\n• 重新设计了抽屉标题、关于、许可和更新日志页面。\n• 新增 MIT 许可证和可选的 Buy Me a Coffee 支持。</string>
+    <string name="changelog_102">• 修复了错误。\n• 应用还添加了中文和土耳其语。</string>
+    <string name="changelog_101">• 内容信息已本地化。</string>
+    <string name="changelog_100_15">• 重新设计并简化。</string>
+    <string name="changelog_100_14">此版本未发布。</string>
+    <string name="changelog_061">• 修复了错误。</string>
+    <string name="changelog_060">• 移除了 Rotten Tomatoes 网站。\n• 扩展了 IMDb 网站功能。\n• 修复了错误。\n• 更新了模块和包。\n• 更改了一些页面的设计。</string>
+    <string name="changelog_052">• 修复了设计错误。</string>
+    <string name="changelog_051">• 修复了设计错误。</string>
+    <string name="changelog_050_and_earlier">• 包含放映时间、Metacritic API、地图上的电影院位置、电影片段和预告片等功能。</string>
 </resources>

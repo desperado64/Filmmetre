@@ -43,6 +43,20 @@ object EdgeToEdge {
         ViewCompat.requestApplyInsets(view)
     }
 
+    fun applyHeaderTopInset(view: View) {
+        val baseTop = view.paddingTop
+        val baseHeight = view.layoutParams?.height ?: 0
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            if (baseHeight > 0) {
+                v.layoutParams = v.layoutParams.also { it.height = baseHeight + bars.top }
+            }
+            v.updatePadding(top = baseTop + bars.top)
+            insets
+        }
+        ViewCompat.requestApplyInsets(view)
+    }
+
     fun applyBottomInset(view: View) {
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

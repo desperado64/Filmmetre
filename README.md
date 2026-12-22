@@ -53,6 +53,10 @@ Trakt bölümünün veri kaynağı Trakt API'sidir. Trakt listeleri (Trending, B
 
 Trakt atfı: “Filmmetre uses Trakt but is not endorsed or certified by Trakt.”
 
+## Lisans
+
+Bu proje MIT Lisansı ile lisanslanmıştır. Ayrıntılar için kök dizindeki `LICENSE` dosyasına bakın.
+
 ## Reklamlar
 
 Uygulama şu an reklamsız yayınlanır. AdMob, consent (UMP) ve ilgili bağımlılıklar `:ads` modülünde tutulur;
