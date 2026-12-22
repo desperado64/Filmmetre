@@ -41,7 +41,7 @@ Trakt ve TMDb akışları katmanlı mimariyle (data / domain / presentation) ça
 - `domain/model`: Trakt ve TMDb film, oyuncu, kişi, filmografi, yorum ve görsel yardımcı modelleri
 - `domain/repository`: `TraktRepository` ve `TmdbRepository` soyutlamaları
 - `domain/usecase`: film/detay/kişi/liste/arama getiren kullanım senaryoları
-- `data/remote`: MyApiFilms ve TMDb DTO'ları, Retrofit servisleri ve istek üreticileri
+- `data/remote`: Trakt ve TMDb DTO'ları, Retrofit servisleri ve istek üreticileri
 - `data/mapper`: API DTO'larından domain modellerine dönüşüm
 - `data/repository`: detay toplama (sınırlı eşzamanlılık), önbellek ve hata yönetimi
 - `di`: basit manuel `ServiceLocator`
