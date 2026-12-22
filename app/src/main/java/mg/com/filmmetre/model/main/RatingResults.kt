@@ -1,13 +1,12 @@
 package mg.com.filmmetre.model.main
 
-import com.google.gson.annotations.SerializedName
-import mg.com.filmmetre.model.tmdb.find.Find
-import mg.com.filmmetre.model.tmdb.movies.Details
-
+import mg.com.filmmetre.domain.model.TraktMovieDetails
+import mg.com.filmmetre.domain.model.TmdbFind
+import mg.com.filmmetre.domain.model.TmdbMovieDetails
 
 class RatingResults {
 
-    var tmdbDetails: Details? = null
-    var imdbDetails : mg.com.filmmetre.model.imdb.movies.Details? = null
-    var tmdbFind: Find? = null
+    var tmdbDetails: TmdbMovieDetails? = null
+    var traktDetails: TraktMovieDetails? = null
+    var tmdbFind: TmdbFind? = null
 }

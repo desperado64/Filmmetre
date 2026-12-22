@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="changelog_not_released">Not released</string>
+    <string name="changelog_before_date">before %1$s</string>
+    <string name="changelog_before_050_title">0.5.0 Beta and earlier — before 11.07.2016</string>
+
+    <string name="changelog_110">• Trakt API integration was added: Trending, Box Office, Anticipated, Popular, Most Watched, search, movie/person details and Trakt ratings.\n• Translation support was added for the selected language in movie details.\n• Ads and the AdMob infrastructure were completely removed.\n• R8/dex optimization and resource shrinking were added.\n• Android 15/16 (API 37) edge-to-edge fixes were applied.\n• Drawer header, About, Licence and Changelog screens were redesigned.\n• MIT licence and optional Buy Me a Coffee support were added.</string>
+    <string name="changelog_102">• Errors were corrected.\n• Chinese and Turkish languages have also been added to the application.</string>
+    <string name="changelog_101">• Content information is localized.</string>
+    <string name="changelog_100_15">• Redesigned and Simplified.</string>
+    <string name="changelog_100_14">This version was not released.</string>
+    <string name="changelog_061">• Errors were corrected.</string>
+    <string name="changelog_060">• Rotten Tomatoes website was removed.\n• IMDb website features were expanded.\n• Errors were corrected.\n• Modules and packages were updated.\n• Designs of some pages were changed.</string>
+    <string name="changelog_052">• Design errors were corrected.</string>
+    <string name="changelog_051">• Design errors were corrected.</string>
+    <string name="changelog_050_and_earlier">• Included features such as showtimes, Metacritic API, cinema locations on map, movie clips and trailers.</string>
+</resources>

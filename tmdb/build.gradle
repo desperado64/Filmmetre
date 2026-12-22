@@ -1,0 +1,45 @@
+plugins {
+    alias libs.plugins.android.library
+    alias libs.plugins.kotlin.android
+}
+
+def secrets = new Properties()
+def secretsFile = rootProject.file('secrets.properties')
+if (secretsFile.exists()) {
+    secretsFile.withInputStream { secrets.load(it) }
+}
+def secret = { String name ->
+    secrets.getProperty(name) ?: System.getenv(name) ?: ''
+}
+
+android {
+    namespace 'mg.com.filmmetre.tmdb'
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
+
+    defaultConfig {
+        minSdkVersion 24
+        buildConfigField "String", "TMDB_API_KEY", "\"${secret('TMDB_API_KEY')}\""
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+}
+
+dependencies {
+    implementation project(':common')
+    implementation libs.retrofit
+    implementation libs.converter.gson
+    testImplementation libs.junit
+}

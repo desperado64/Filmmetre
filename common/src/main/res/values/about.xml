@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_support_text">FilmMetre is a completely free and open-source application.\n\nAll features are available without ads, subscriptions, or payments.\n\nIf you\'d like to support its continued development, you can optionally buy me a coffee. ☕</string>
+    <string name="about_support_link">☕ Buy Me a Coffee</string>
+    <string name="about_support_url" translatable="false">https://buymeacoffee.com/muzaffergok</string>
+</resources>

@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
@@ -14,14 +15,15 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
-import mg.com.filmmetre.ui.imdb.Activity.poster.ImdbPosterFragment
-import mg.com.filmmetre.ui.imdb.ImdbSearchFragment.ImdbSearchFragment
-import mg.com.filmmetre.ui.mutual.Activity.AboutActivity
-import mg.com.filmmetre.ui.prefences.SettingsActivity
-import mg.com.filmmetre.ui.tmdb.Activity.poster.TmdbPosterFragment
-import mg.com.filmmetre.ui.tmdb.TmdbSearchFragment.TmdbSearchFragment
-import mg.com.filmmetre.util.firebase.AdmobClass
-import mg.com.filmmetre.util.firebase.EUMessagesConsent
+import mg.com.filmmetre.presentation.trakt.Activity.poster.TraktPosterFragment
+import mg.com.filmmetre.presentation.trakt.TraktSearchFragment.TraktSearchFragment
+import mg.com.filmmetre.presentation.mutual.Activity.AboutActivity
+import mg.com.filmmetre.presentation.prefences.SettingsActivity
+import mg.com.filmmetre.presentation.tmdb.Activity.poster.TmdbPosterFragment
+import mg.com.filmmetre.presentation.tmdb.TmdbSearchFragment.TmdbSearchFragment
+// Ads disabled: import mg.com.filmmetre.util.firebase.AdmobClass
+// Ads disabled: import mg.com.filmmetre.util.firebase.EUMessagesConsent
+import mg.com.filmmetre.util.functions.EdgeToEdge
 import mg.com.filmmetre.util.functions.SharedMethods
 import mg.com.filmmetre.util.functions.SharedPreferences
 import mg.com.filmmetre.util.functions.SpecialFragmentMethods
@@ -38,6 +40,10 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
         super.onCreate(savedInstanceState)
 //        SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
         setContentView(R.layout.activity_main)
+        SharedPreferences().migrateLegacy(this)
+        EdgeToEdge.setupWindow(this)
+        EdgeToEdge.applyTopInset(findViewById(R.id.appbar))
+        EdgeToEdge.applyContentInsets(findViewById(R.id.mainfragment))
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
 
@@ -65,13 +71,15 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
         toggle.syncState()
 
         val navigationView = findViewById<View>(R.id.nav_view) as NavigationView
+        EdgeToEdge.applyBottomInset(navigationView)
+        EdgeToEdge.applyHeaderTopInset(navigationView.getHeaderView(0))
         navigationView.setNavigationItemSelectedListener(this)
 //        navigationView.menu.clear()
 //        navigationView.inflateMenu(R.menu.main2)
 
 
         getHomePage()
-        EUMessagesConsent().create(this,this@MainActivity)
+        // Ads disabled: EUMessagesConsent().create(this,this@MainActivity)
         //mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
 
     }
@@ -107,44 +115,44 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
             R.id.nav_homepage -> {
                 getHomePage()
             }
-            R.id.nav_imdb_this_week -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.ThisWeek)
+            R.id.nav_trakt_this_week -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktTrending)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(0)
+                    TraktPosterFragment.newInstance(0)
                 )
             }
-            R.id.nav_imdb_now_playing -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.NowPlaying)
+            R.id.nav_trakt_now_playing -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktBoxOffice)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(1)
+                    TraktPosterFragment.newInstance(1)
                 )
             }
-            R.id.nav_imdb_coming_soon -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.ComingSoon)
+            R.id.nav_trakt_coming_soon -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktAnticipated)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(2)
+                    TraktPosterFragment.newInstance(2)
                 )
             }
-            R.id.nav_imdb_top -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.Top)
+            R.id.nav_trakt_top -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.Popular)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(3)
+                    TraktPosterFragment.newInstance(3)
                 )
             }
-            R.id.nav_imdb_bottom -> {
-                supportActionBar?.title = "Imdb " + getString(R.string.Bottom)
+            R.id.nav_trakt_bottom -> {
+                supportActionBar?.title = getString(R.string.Trakt) + " " + getString(R.string.TraktMostWatched)
                 SpecialFragmentMethods.replaceFragment(
                     supportFragmentManager,
                     R.id.mainfragment,
-                    ImdbPosterFragment.newInstance(4)
+                    TraktPosterFragment.newInstance(4)
                 )
             }
             R.id.nav_tmdb_now_playing -> {
@@ -183,14 +191,14 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
                 val intent = Intent(this, SettingsActivity::class.java)
                 startActivity(intent)
 
-                SharedMethods.showInterstitialAd(this)
+                // Ads disabled: SharedMethods.showInterstitialAd(this)
             }
             R.id.action_about -> {
 
                 val intent = Intent(this, AboutActivity::class.java)
                 startActivity(intent)
 
-                SharedMethods.showInterstitialAd(this)
+                // Ads disabled: SharedMethods.showInterstitialAd(this)
             }
 
         }
@@ -225,11 +233,11 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
 
                 val sharedPrefences = SharedPreferences().getSearchWbsite(this@MainActivity)
 
-                if (sharedPrefences.equals("Imdb")) {
+                if (sharedPrefences.equals("Trakt") || sharedPrefences.equals("Imdb")) {
                     supportActionBar?.title =
-                        getString(R.string.Imdb) + " " + getString(R.string.action_search)
+                        getString(R.string.Trakt) + " " + getString(R.string.action_search)
                     SpecialFragmentMethods.replaceFragment(
-                        supportFragmentManager, R.id.mainfragment, ImdbSearchFragment.newInstance(
+                        supportFragmentManager, R.id.mainfragment, TraktSearchFragment.newInstance(
                             text
                         )
                     )
@@ -261,13 +269,13 @@ class MainActivity : AppCompatActivity(),NavigationView.OnNavigationItemSelected
     override fun onStart() {
         super.onStart()
        // mFirebaseAnalytics?.let { FirebaseAnalyticsClass().logEvent(it,"MainActivity","Activity","Start") }
-        AdmobClass().newInterstitialAd(this)
+        // Ads disabled: AdmobClass().newInterstitialAd(this)
       //  SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
     }
 
     override fun onResume() {
         super.onResume()
-        AdmobClass().newInterstitialAd(this)
+        // Ads disabled: AdmobClass().newInterstitialAd(this)
       //  SharedMethods.setLocale(this,SharedPreferences().getAppLanguage(this))
     }
 

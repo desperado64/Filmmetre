@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ThisWeek">本周</string>
+    <string name="TraktTrending">热门</string>
+    <string name="TraktBoxOffice">票房</string>
+    <string name="TraktAnticipated">预期</string>
+    <string name="TraktMostWatched">观看次数最多</string>
+    <string name="Trakt">Trakt</string>
+    <string name="LastWeek">上个星期</string>
+    <string name="NextWeek">下个 星期</string>
+    <string name="TwoWeekLater">两个星期后</string>
+    <string name="PreviousMovies">以前的电影</string>
+    <string name="MovieDetails">电影详细资料</string>
+    <string name="Cast">投</string>
+    <string name="Crew">船员</string>
+    <string name="Comments">评论</string>
+    <string name="Reviews">评论</string>
+    <string name="Lists">清单</string>
+    <string name="MovieTheaters">电影院</string>
+
+    <string name="Duration">期间</string>
+    <string name="Summary">概括</string>
+    <string name="ProduceYear">生产年份</string>
+
+    <string name="NowPlaying">正在播放</string>
+    <string name="UpComing">即将来临</string>
+    <string name="Popular">受欢迎的</string>
+    <string name="TopRating">最高评分</string>
+    <string name="Latest">最新的</string>
+
+    <string name="General">一般的</string>
+    <string name="Budget">预算</string>
+    <string name="Revenue">收入</string>
+    <string name="SimilarMovies">类似电影</string>
+    <string name="Recommendations">推荐建议</string>
+
+    <string name="Male">男性</string>
+    <string name="Female">女性</string>
+    <string name="Unknown">未知</string>
+    <string name="Birthday">生日</string>
+    <string name="Deathday">死亡日</string>
+    <string name="Popularity">人气度</string>
+    <string name="Details">细节</string>
+    <string name="Gender">性别</string>
+    <string name="KnownForDepartment">知名部门</string>
+    <string name="AlsoKnownAs">也称为</string>
+    <string name="PlaceOfBirth">出生地</string>
+    <string name="PlaceOfDead">死者之地</string>
+    <string name="Biography">传记</string>
+    <string name="Homepage">主页</string>
+    <string name="Top">最佳</string>
+    <string name="Bottom">底部</string>
+    <string name="ComingSoon">快来了</string>
+    
+    <string name="ReleaseDate">发布日期</string>
+    <string name="Directors">导演</string>
+    <string name="Writers">作家</string>
+    <string name="Runtime">运行</string>
+    <string name="Countries">国别</string>
+    <string name="Languages">语言能力</string>
+    <string name="Genres">体裁</string>
+    <string name="Plot">阴谋</string>
+    <string name="SimplePlot">情节简单</string>
+    <string name="Rating">评分</string>
+    <string name="Ratings">等级</string>
+    <string name="Actors">演员</string>
+    <string name="Metascore">元分数</string>
+    <string name="Rated">额定的</string>
+    <string name="Votes">票数</string>
+    <string name="Overview">概述</string>
+    <string name="More">+ 更多的</string>
+    <string name="MovieName">电影名称</string>
+    <string name="ProductionCompanies">生产公司</string>
+    <string name="Companies">公司介绍</string>
+    <string name="Minute">分钟</string>
+    <string name="Department">部</string>
+    <string name="StarSign">星号</string>
+    <string name="Height">高度</string>
+    <string name="UniqueName">唯一名称</string>
+    <string name="Nicknames">昵称</string>
+
+    <string name="SomethingWentWrong">出了些问题</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string-array name="searchWebsiteName">
+        <item>@string/Trakt</item>
+        <item>@string/TheMovieDatabase</item>
+    </string-array>
+    <string-array name="searchWebsiteValue">
+        <item>@string/Trakt</item>
+        <item>@string/Tmdb</item>
+    </string-array>
+
+    <string-array name="HomePageName">
+        <item>@string/TraktTrending</item>
+        <item>@string/TraktBoxOffice</item>
+        <item>@string/TraktAnticipated</item>
+        <item>@string/Popular</item>
+        <item>@string/TraktMostWatched</item>
+        <item>@string/NowPlaying</item>
+        <item>@string/UpComing</item>
+        <item>@string/Popular</item>
+        <item>@string/TopRating</item>
+    </string-array>
+
+    <string-array name="HomePageValue">
+        <item>nav_trakt_this_week</item>
+        <item>nav_trakt_now_playing</item>
+        <item>nav_trakt_coming_soon</item>
+        <item>nav_trakt_top</item>
+        <item>nav_trakt_bottom</item>
+        <item>nav_tmdb_now_playing</item>
+        <item>nav_tmdb_up_coming</item>
+        <item>nav_tmdb_popular</item>
+        <item>nav_tmdb_top_rating</item>
+    </string-array>
+
+    <string-array name="appLanguageName">
+        <item>@string/english</item>
+        <item>@string/chinese</item>
+        <item>@string/turkish</item>
+    </string-array>
+    <string-array name="appLanguageValue">
+        <item>en</item>
+        <item>zh</item>
+        <item>tr</item>
+    </string-array>
+
+
+</resources>
